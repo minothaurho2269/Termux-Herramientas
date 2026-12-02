@@ -1,0 +1,8550 @@
+DARKFLY
+
+Manual de referencia y clasificación de herramientas
+
+---
+
+VOLUMEN 1
+
+CIBERSEGURIDAD, PENTESTING, OSINT, WEB, ANDROID Y HERRAMIENTAS
+
+---
+
+ÍNDICE
+
+01 — Fundamentos
+
+02 — OSINT / Reconocimiento
+
+03 — Análisis de dominios, hosts e IP
+
+04 — Web y servidores
+
+05 — CMS
+
+06 — SQL / Bases de datos
+
+07 — Vulnerabilidades web
+
+08 — Credenciales, hashes y contraseñas
+
+09 — Phishing, sesiones y autenticación
+
+10 — Wi-Fi
+
+11 — Redes y tráfico
+
+12 — Android, APK y análisis
+
+13 — Malware, RAT, backdoors y botnets
+
+14 — DoS / DDoS / Spam
+
+15 — Exploits y frameworks
+
+16 — Automatización, bots y scraping
+
+17 — Privacidad, Tor y proxies
+
+18 — Linux, Termux y sistemas
+
+19 — Programación y desarrollo
+
+20 — Herramientas varias
+
+21 — Herramientas de riesgo
+
+22 — Índice maestro de DarkFly
+
+23 — Diccionario A-Z
+
+---
+
+01 — FUNDAMENTOS
+
+Esta sección sirve para entender las palabras que aparecen constantemente dentro de DarkFly.
+
+---
+
+IP
+
+Significa: Internet Protocol.
+
+Una dirección IP identifica una interfaz dentro de una red.
+
+Analogía:
+Si una red fuera una ciudad, la IP sería parecida a la dirección de una casa.
+
+Relacionado con: Nmap, IPscan, CyberScan, Port Scan, IP Locator.
+
+---
+
+DOMINIO
+
+Es el nombre utilizado para acceder a un sitio o servicio de Internet.
+
+Ejemplo conceptual:
+
+"ejemplo.com"
+
+Analogía:
+La IP sería la dirección numérica del edificio y el dominio sería el nombre que resulta más fácil de recordar.
+
+Relacionado con: Nmap, theHarvester, Sublist3r, Nikto, WPScan, Dirsearch.
+
+---
+
+PUERTO
+
+Es un punto lógico mediante el cual un servicio de red puede comunicarse.
+
+Analogía:
+IP = edificio.
+
+Puerto = una puerta concreta del edificio.
+
+Relacionado con: Nmap, Tcpdump, Port Witness, Port Scan GUI.
+
+---
+
+HOST
+
+Es un dispositivo o sistema conectado a una red.
+
+Puede ser un ordenador, servidor, teléfono, dispositivo IoT, etc.
+
+Analogía:
+Un host es simplemente una de las “casas” que existen dentro de una red.
+
+---
+
+SERVICIO
+
+Es un programa que proporciona una función a través de una red.
+
+Por ejemplo, un servidor puede ofrecer servicios web, SSH, FTP, etc.
+
+---
+
+VULNERABILIDAD
+
+Es un fallo que puede provocar un comportamiento no deseado o inseguro.
+
+Analogía:
+Una ventana que no cierra correctamente sería una vulnerabilidad del edificio.
+
+---
+
+EXPLOIT
+
+Es una técnica o código que aprovecha una vulnerabilidad.
+
+Analogía:
+
+Vulnerabilidad = puerta defectuosa.
+
+Exploit = manera de aprovechar esa puerta defectuosa.
+
+---
+
+PAYLOAD
+
+Significa: carga útil.
+
+Es el contenido o código que se intenta entregar o ejecutar como parte de una explotación.
+
+Analogía:
+
+Vulnerabilidad = puerta abierta.
+
+Exploit = forma de abrirla/aprovecharla.
+
+Payload = lo que introduces después.
+
+---
+
+HASH
+
+Es el resultado de aplicar una función matemática a unos datos.
+
+Se utiliza frecuentemente para almacenar o verificar información sin guardar directamente el valor original.
+
+Analogía:
+Es como una huella digital matemática del dato.
+
+---
+
+BRUTE FORCE
+
+Significa: fuerza bruta.
+
+Consiste en probar muchas posibilidades hasta encontrar una válida.
+
+Analogía:
+Intentar todas las combinaciones posibles de un candado.
+
+---
+
+DICTIONARY ATTACK
+
+Significa: ataque de diccionario.
+
+En lugar de probar absolutamente todas las combinaciones, se utilizan palabras o valores de una lista.
+
+Analogía:
+En vez de probar todas las llaves existentes, pruebas primero las llaves que crees que tienen más probabilidades de funcionar.
+
+---
+
+CREDENTIALS
+
+Significa: credenciales.
+
+Son datos utilizados para demostrar la identidad de un usuario.
+
+Ejemplos:
+
+- usuario;
+- contraseña;
+- token;
+- clave;
+- certificado;
+- información de sesión.
+
+---
+
+TOKEN
+
+Es un valor utilizado para representar o autorizar una sesión, operación o identidad.
+
+Analogía:
+Como una pulsera que demuestra que ya pasaste por la entrada.
+
+---
+
+COOKIE
+
+Es un pequeño dato que un sitio puede guardar en el navegador.
+
+Puede contener preferencias, identificadores de sesión u otra información.
+
+Analogía:
+Como una pequeña tarjeta que el sitio entrega al navegador para recordar determinadas cosas.
+
+---
+
+SESSION
+
+Significa: sesión.
+
+Representa el estado de interacción/autenticación entre un usuario y un servicio.
+
+---
+
+OSINT
+
+Significa: Open Source Intelligence.
+
+Obtención y análisis de información disponible públicamente.
+
+Importante: OSINT no significa automáticamente hackear.
+
+Analogía:
+Investigar una persona, empresa o lugar utilizando únicamente información que ya está publicada.
+
+---
+
+RECON
+
+Significa: reconnaissance.
+
+Es reconocimiento o recopilación de información sobre un objetivo.
+
+Analogía:
+Antes de revisar la seguridad de un edificio, primero averiguas qué edificio es, qué entradas tiene y qué servicios ofrece.
+
+---
+
+SCAN
+
+Significa: escaneo.
+
+Consiste en analizar un objetivo para identificar determinadas características.
+
+---
+
+ENUMERATION
+
+Significa: enumeración.
+
+Es pasar de “sé que existe algo” a obtener información más específica sobre ello.
+
+---
+
+PROXY
+
+Es un intermediario entre un cliente y otro servicio.
+
+Analogía:
+
+"Tú → intermediario → servidor"
+
+en lugar de comunicarte directamente.
+
+---
+
+TOR
+
+Sistema diseñado para enrutar comunicaciones mediante varios nodos y proporcionar mayor privacidad/anonymización de la conexión.
+
+No significa automáticamente “ser invisible”.
+
+---
+
+VPN
+
+Significa: Virtual Private Network.
+
+Crea una conexión mediante la cual el tráfico puede pasar por un servidor VPN.
+
+Importante: VPN y Tor no son exactamente lo mismo.
+
+---
+
+MITM
+
+Significa: Man-in-the-Middle.
+
+Una situación en la que un tercero consigue colocarse entre dos extremos de una comunicación.
+
+Analogía:
+
+Normal:
+
+"A ↔ B"
+
+MITM:
+
+"A ↔ C ↔ B"
+
+---
+
+RAT
+
+Significa: Remote Access Trojan.
+
+Troyano de acceso remoto.
+
+Es malware diseñado para proporcionar capacidades de control remoto no autorizado.
+
+🔴 Alto riesgo.
+
+---
+
+BACKDOOR
+
+Significa: puerta trasera.
+
+Mecanismo que permite acceso a un sistema evitando los mecanismos normales previstos.
+
+---
+
+STEALER
+
+Significa: ladrón.
+
+Categoría de malware cuyo objetivo principal suele ser recopilar información de la víctima.
+
+---
+
+SPYWARE
+
+Significa: software espía.
+
+Software destinado a recopilar información de un usuario o dispositivo sin autorización.
+
+---
+
+KEYLOGGER
+
+Programa que registra las pulsaciones del teclado.
+
+🔴 Puede utilizarse para robar información sensible.
+
+---
+
+BOTNET
+
+Significa: red de bots.
+
+Conjunto de dispositivos comprometidos que pueden ser controlados por un operador.
+
+Analogía:
+Miles de dispositivos convertidos en “soldados” controlados remotamente.
+
+---
+
+RANSOMWARE
+
+Malware que normalmente bloquea o cifra información y exige algo a cambio de su recuperación.
+
+---
+
+02 — OSINT / RECONOCIMIENTO
+
+Esta sección reúne las herramientas de DarkFly relacionadas principalmente con la obtención de información y reconocimiento.
+
+---
+
+[02] RED_HAWK
+
+Qué significa: herramienta de reconocimiento web.
+
+¿Para qué sirve?
+Realiza diferentes comprobaciones relacionadas con un sitio web.
+
+Necesita: normalmente un dominio o URL.
+
+Conceptos: reconocimiento, web, dominio.
+
+🟠 Cuidado: algunas funciones pueden realizar comprobaciones activas sobre el objetivo.
+
+---
+
+[03] D-TECT
+
+Categoría: reconocimiento web.
+
+¿Para qué sirve?
+Agrupa comprobaciones destinadas a obtener información sobre un sitio y detectar determinadas características.
+
+Necesita: dominio o URL.
+
+Conceptos: web, CMS, reconocimiento.
+
+---
+
+[07] atscan
+
+Categoría: reconocimiento/búsqueda.
+
+¿Para qué sirve?
+Automatiza diferentes consultas y procesos de reconocimiento.
+
+Necesita: dependiendo del módulo, términos de búsqueda, dominio u objetivo.
+
+Conceptos: OSINT, búsqueda, reconocimiento.
+
+---
+
+[10] HashBuster
+
+Categoría: hashes.
+
+¿Para qué sirve?
+Intenta identificar valores asociados a hashes utilizando fuentes o métodos de búsqueda disponibles.
+
+Necesita: normalmente un hash.
+
+Conceptos: hash, digest, cracking.
+
+🟠 Cuidado: no confundir “identificar un hash” con recuperar mágicamente cualquier contraseña.
+
+---
+
+[24] inurlbr
+
+Categoría: búsqueda/reconocimiento web.
+
+¿Para qué sirve?
+Automatiza búsquedas relacionadas con URLs y determinados patrones.
+
+Necesita: términos o patrones de búsqueda.
+
+Conceptos: Google Dork, URL, OSINT.
+
+---
+
+[28] ReconDog
+
+Categoría: reconocimiento.
+
+¿Para qué sirve?
+Recopila diferentes datos relacionados con un objetivo durante una fase de reconocimiento.
+
+Necesita: normalmente dominio, IP u objetivo.
+
+Conceptos: OSINT, DNS, reconocimiento.
+
+---
+
+[30] IPgeolocation
+
+Categoría: información de IP.
+
+¿Para qué sirve?
+Obtiene información geográfica aproximada asociada a una dirección IP.
+
+Necesita: una IP.
+
+Importante: geolocalizar una IP no significa conocer automáticamente la ubicación física exacta de una persona.
+
+---
+
+[38] Google Dork
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Utiliza operadores avanzados de buscadores para localizar información pública.
+
+Necesita: términos de búsqueda.
+
+Conceptos: OSINT, búsqueda avanzada, indexación.
+
+---
+
+[61] hostchecker
+
+Categoría: comprobación de hosts.
+
+¿Para qué sirve?
+Comprueba información básica relacionada con hosts.
+
+Necesita: host o dominio.
+
+---
+
+[74] Devploit
+
+Categoría: reconocimiento.
+
+¿Para qué sirve?
+Agrupa diferentes funciones de reconocimiento y recopilación de información.
+
+Necesita: depende de la función utilizada.
+
+---
+
+[92] crips
+
+Categoría: información/reconocimiento.
+
+¿Para qué sirve?
+Reúne diferentes utilidades relacionadas con redes, reconocimiento e información.
+
+---
+
+[105] credmap
+
+Categoría: credenciales.
+
+¿Para qué sirve?
+Está relacionado con la comprobación/uso de credenciales en diferentes servicios.
+
+🟠 Cuidado: las credenciales deben ser propias o autorizadas.
+
+---
+
+[110] Th3inspector
+
+Categoría: OSINT/reconocimiento.
+
+¿Para qué sirve?
+Recopila información relacionada con un objetivo utilizando diferentes fuentes.
+
+Puede trabajar con: dominios, IP, nombres de usuario u otros identificadores, según el módulo.
+
+---
+
+[127] Sn1per
+
+Categoría: reconocimiento/pentesting.
+
+¿Para qué sirve?
+Automatiza diferentes fases de reconocimiento y recopilación de información.
+
+Necesita: un objetivo autorizado.
+
+🟠 Cuidado: puede realizar numerosas comprobaciones automáticamente.
+
+---
+
+[131] Sodan
+
+Categoría: búsqueda de dispositivos/servicios expuestos.
+
+¿Para qué sirve?
+Relacionado con la búsqueda de información sobre dispositivos y servicios que están disponibles en Internet.
+
+Conceptos: OSINT, servicios expuestos, reconocimiento.
+
+---
+
+[142] OWScan
+
+Categoría: reconocimiento web.
+
+¿Para qué sirve?
+Analiza información relacionada con aplicaciones web.
+
+Necesita: normalmente una URL.
+
+---
+
+[160] theHarvester
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Recopila información pública asociada con dominios y organizaciones.
+
+Puede buscar: información publicada por diferentes fuentes.
+
+Necesita: normalmente un dominio o nombre relacionado con el objetivo.
+
+🟢 Uso típico: reconocimiento autorizado.
+
+---
+
+[167] XPL-search
+
+Categoría: búsqueda de exploits/vulnerabilidades.
+
+¿Para qué sirve?
+Ayuda a localizar información relacionada con vulnerabilidades y exploits conocidos.
+
+Necesita: normalmente nombre de software, vulnerabilidad o término de búsqueda.
+
+---
+
+[170] Infoga
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Recopila información relacionada con direcciones de correo y dominios utilizando fuentes disponibles.
+
+Necesita: correo o dominio, dependiendo de la función.
+
+---
+
+[173] track ip
+
+Categoría: información de IP.
+
+¿Para qué sirve?
+Consulta información asociada con una dirección IP.
+
+Necesita: IP.
+
+⚠️ Importante: una IP normalmente permite obtener información aproximada sobre la red o ubicación, no las coordenadas GPS exactas de una persona.
+
+---
+
+[182] Random web Search
+
+Categoría: búsqueda web.
+
+¿Para qué sirve?
+Realiza búsquedas aleatorias o automatizadas en la web.
+
+---
+
+[183] IP FY
+
+Categoría: información de IP.
+
+¿Para qué sirve?
+Recopila información asociada con una dirección IP.
+
+Necesita: IP.
+
+---
+
+[186] scrape
+
+Categoría: scraping.
+
+¿Qué significa scraping?
+Recopilar automáticamente información disponible en páginas web.
+
+Analogía:
+En lugar de copiar manualmente 500 páginas, un programa recopila determinados datos automáticamente.
+
+---
+
+[208] AdFin
+
+Categoría: reconocimiento web.
+
+¿Para qué sirve?
+Busca posibles paneles administrativos o rutas relacionadas con administración web.
+
+Necesita: dominio/URL.
+
+🟠 Cuidado: descubrir una ruta no significa tener permiso para acceder a ella.
+
+---
+
+[225] grepmail
+
+Categoría: procesamiento de datos.
+
+¿Para qué sirve?
+Filtra o busca información dentro de listas de correo electrónico.
+
+Necesita: normalmente un archivo/lista.
+
+---
+
+[234] IPscan
+
+Categoría: reconocimiento de red.
+
+¿Para qué sirve?
+Analiza rangos o direcciones IP para identificar hosts.
+
+Necesita: IP o rango autorizado.
+
+---
+
+[238] zones
+
+Categoría: reconocimiento DNS/dominios.
+
+¿Para qué sirve?
+Relacionado con información sobre zonas o dominios.
+
+---
+
+[259] find my hash
+
+Categoría: hashes.
+
+¿Para qué sirve?
+Busca información relacionada con un hash.
+
+Necesita: hash.
+
+---
+
+[260] Port Witness
+
+Categoría: puertos.
+
+¿Para qué sirve?
+Ayuda a identificar información relacionada con puertos/servicios.
+
+Necesita: host o IP autorizado.
+
+---
+
+[287] check URL
+
+Categoría: web.
+
+¿Para qué sirve?
+Realiza comprobaciones básicas sobre una URL.
+
+Necesita: URL.
+
+---
+
+[296] Sublist3r
+
+Categoría: reconocimiento de subdominios.
+
+¿Para qué sirve?
+Busca subdominios relacionados con un dominio.
+
+Necesita: dominio.
+
+Ejemplo conceptual:
+
+"ejemplo.com"
+
+podría tener:
+
+"mail.ejemplo.com"
+
+"blog.ejemplo.com"
+
+"api.ejemplo.com"
+
+🟢 Uso típico: reconocimiento.
+
+---
+
+[310] recon raven
+
+Categoría: OSINT/reconocimiento.
+
+¿Para qué sirve?
+Recopila información relacionada con objetivos mediante diferentes técnicas de reconocimiento.
+
+---
+
+[312] photon
+
+Categoría: crawler/scraping.
+
+¿Para qué sirve?
+Recorre páginas web y recopila determinados elementos encontrados durante el recorrido.
+
+Necesita: normalmente una URL.
+
+---
+
+[320] kekescan
+
+Categoría: escaneo.
+
+¿Para qué sirve?
+Realiza comprobaciones/escaneos sobre objetivos de red.
+
+Necesita: host/IP autorizado.
+
+---
+
+[326] simple file finder
+
+Categoría: búsqueda de archivos.
+
+¿Para qué sirve?
+Busca archivos dentro de una ubicación determinada.
+
+Necesita: ruta o directorio.
+
+---
+
+[337] S3Scan
+
+Categoría: reconocimiento de Amazon S3.
+
+¿Para qué sirve?
+Ayuda a comprobar información relacionada con buckets/recursos S3.
+
+Necesita: nombre o información del recurso.
+
+🟠 Cuidado: los recursos cloud deben pertenecer al entorno autorizado.
+
+---
+
+[356] recon-ng
+
+Categoría: OSINT/reconocimiento.
+
+¿Para qué sirve?
+Framework modular para recopilar información durante una investigación de seguridad.
+
+Conceptos: módulos, OSINT, dominios, hosts, contactos.
+
+---
+
+[360] Alien-Host
+
+Categoría: reconocimiento de hosts.
+
+¿Para qué sirve?
+Relacionado con la identificación o recopilación de información sobre hosts.
+
+---
+
+[370] hnmap
+
+Categoría: reconocimiento/escaneo.
+
+¿Para qué sirve?
+Relacionado con el análisis de hosts y servicios.
+
+---
+
+[380] PANhunt
+
+Categoría: búsqueda/reconocimiento.
+
+¿Para qué sirve?
+Herramienta orientada a localizar información relacionada con determinados objetivos.
+
+---
+
+[381] IP Locator
+
+Categoría: información geográfica de IP.
+
+¿Para qué sirve?
+Consulta información geográfica aproximada de una IP.
+
+Necesita: dirección IP.
+
+⚠️ No equivale a GPS.
+
+---
+
+[393] Network Gears
+
+Categoría: redes.
+
+¿Para qué sirve?
+Agrupa/utiliza funciones relacionadas con redes y reconocimiento.
+
+---
+
+[409] Ip gathering
+
+Categoría: recopilación de IP.
+
+¿Para qué sirve?
+Recopila direcciones IP relacionadas con determinados objetivos.
+
+---
+
+[454] userrecon
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Busca la presencia de un nombre de usuario en diferentes servicios.
+
+Necesita: nombre de usuario.
+
+Analogía:
+Es como preguntar “¿existe este mismo alias en otros sitios públicos?”
+
+---
+
+[494] facebook ninja search
+
+Categoría: búsqueda/OSINT.
+
+¿Para qué sirve?
+Herramienta relacionada con búsquedas de información pública asociada a Facebook.
+
+⚠️ La disponibilidad y funcionamiento de este tipo de herramientas puede cambiar con las modificaciones de las plataformas.
+
+---
+
+[503] Scan Host
+
+Categoría: reconocimiento de hosts.
+
+¿Para qué sirve?
+Realiza comprobaciones sobre un host.
+
+Necesita: host/IP.
+
+---
+
+[513] fast recon
+
+Categoría: reconocimiento.
+
+¿Para qué sirve?
+Automatiza distintas tareas de reconocimiento.
+
+Necesita: objetivo autorizado.
+
+---
+
+[517] search google
+
+Categoría: búsqueda web.
+
+¿Para qué sirve?
+Realiza búsquedas utilizando Google.
+
+Conceptos: OSINT, operadores de búsqueda, indexación.
+
+---
+
+[529] IP-Tracer
+
+Categoría: información de IP.
+
+¿Para qué sirve?
+Consulta información asociada con una IP.
+
+Necesita: IP.
+
+⚠️ La ubicación proporcionada por una IP suele ser aproximada.
+
+---
+
+[541] EmailHarvester
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Recopila direcciones de correo u otra información pública relacionada con dominios, dependiendo de su implementación.
+
+Necesita: dominio/objetivo.
+
+---
+
+03 — ANÁLISIS DE DOMINIOS, HOSTS E IP
+
+Esta sección se diferencia de OSINT porque aquí el objetivo principal es entender técnicamente qué existe en una infraestructura.
+
+---
+
+[01] sqlmap
+
+Categoría: SQL Injection / pentesting web.
+
+¿Para qué sirve?
+Automatiza la detección y comprobación de determinadas vulnerabilidades SQL Injection.
+
+Necesita: una aplicación/URL que estés autorizado a evaluar.
+
+Conceptos: SQL, SQLi, base de datos, HTTP.
+
+🟠 Cuidado: una prueba activa puede modificar o afectar datos dependiendo del objetivo y configuración.
+
+---
+
+[34] Nmap
+
+Significa: Network Mapper.
+
+¿Para qué sirve?
+Descubre hosts, puertos y servicios de una red.
+
+Necesita: IP, dominio o rango autorizado.
+
+Conceptos: IP, TCP, UDP, puerto, servicio, escaneo.
+
+🟢 Herramienta fundamental para aprender redes y pentesting.
+
+---
+
+[56] Auxscan 2.0
+
+Categoría: escaneo.
+
+¿Para qué sirve?
+Realiza comprobaciones relacionadas con hosts/servicios.
+
+Necesita: objetivo autorizado.
+
+---
+
+[94] CyberScan
+
+Categoría: análisis de red.
+
+¿Para qué sirve?
+Agrupa diferentes funciones de reconocimiento y análisis de red.
+
+Necesita: dependiendo de la función, IP/host u otros datos.
+
+---
+
+[143] AstraNmap
+
+Categoría: Nmap/escaneo.
+
+¿Para qué sirve?
+Proporciona una interfaz o automatización relacionada con Nmap.
+
+Necesita: objetivo autorizado.
+
+---
+
+[161] Xnmap
+
+Categoría: escaneo de red.
+
+¿Para qué sirve?
+Relacionado con Nmap y el análisis de hosts/servicios.
+
+---
+
+[482] Port Scan GUI
+
+Categoría: escaneo de puertos.
+
+¿Para qué sirve?
+Permite realizar escaneos de puertos mediante una interfaz gráfica.
+
+Necesita: host/IP autorizado.
+
+---
+
+[433] Black Nmap
+
+Categoría: escaneo de red.
+
+¿Para qué sirve?
+Implementación/variación relacionada con Nmap.
+
+Necesita: objetivo autorizado.
+
+---
+
+[523] ARP ping detector
+
+Categoría: red local.
+
+¿Para qué sirve?
+Utiliza ARP para detectar dispositivos dentro de una red local.
+
+Conceptos: ARP, MAC, IP, LAN.
+
+---
+
+04 — WEB Y SERVIDORES
+
+---
+
+[11] websploit
+
+Categoría: framework de seguridad web/red.
+
+¿Para qué sirve?
+Reúne diferentes módulos relacionados con análisis y pruebas de seguridad.
+
+Necesita: depende del módulo.
+
+🟠 Cuidado: algunas funciones son activas.
+
+---
+
+[44] webdav
+
+Categoría: protocolo/servicio web.
+
+¿Para qué sirve?
+Relacionado con WebDAV, una extensión de HTTP que permite gestionar recursos remotamente.
+
+Conceptos: HTTP, servidor web, archivos.
+
+---
+
+[49] w3m
+
+Categoría: navegador web de terminal.
+
+¿Para qué sirve?
+Permite navegar por páginas web desde la terminal.
+
+🟢 No es una herramienta de ataque por sí misma.
+
+---
+
+[54] Nikto
+
+Categoría: análisis de servidores web.
+
+¿Para qué sirve?
+Busca configuraciones problemáticas, archivos conocidos y posibles problemas en servidores web.
+
+Necesita: URL/servidor autorizado.
+
+🟠 Cuidado: realiza comprobaciones activas.
+
+---
+
+[63] WAScan
+
+Categoría: Web Application Scanner.
+
+¿Para qué sirve?
+Analiza aplicaciones web buscando información y posibles vulnerabilidades.
+
+Necesita: URL autorizada.
+
+---
+
+[75] Dirsearch
+
+Categoría: descubrimiento de contenido web.
+
+¿Para qué sirve?
+Busca directorios y archivos que puedan estar disponibles en un servidor web.
+
+Necesita: URL autorizada.
+
+Analogía:
+En vez de mirar solamente la puerta principal de una casa, comprueba qué otras puertas/rutas existen.
+
+---
+
+[83] blazy
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Realiza diferentes comprobaciones relacionadas con aplicaciones web.
+
+Necesita: URL/objetivo autorizado.
+
+---
+
+[89] webpwn3r
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Agrupa funciones relacionadas con análisis de aplicaciones web.
+
+---
+
+[98] Striker
+
+Categoría: reconocimiento/seguridad web.
+
+¿Para qué sirve?
+Automatiza distintas comprobaciones sobre sitios web.
+
+Necesita: URL autorizada.
+
+---
+
+[166] Termux Webscan
+
+Categoría: escaneo web.
+
+¿Para qué sirve?
+Realiza comprobaciones relacionadas con sitios web desde Termux.
+
+---
+
+[168] commix
+
+Categoría: Command Injection.
+
+¿Para qué sirve?
+Automatiza la detección/comprobación de vulnerabilidades de inyección de comandos en aplicaciones web.
+
+Necesita: aplicación autorizada.
+
+🔴 Cuidado: una vulnerabilidad de command injection puede permitir ejecutar comandos en el servidor.
+
+---
+
+[279] CSRF pocmaker
+
+Categoría: CSRF.
+
+¿Qué significa CSRF?
+Cross-Site Request Forgery.
+
+Es una vulnerabilidad en la que una aplicación puede ser inducida a procesar determinadas acciones sin una validación adecuada de que la petición fue realmente iniciada por el usuario legítimo.
+
+Herramienta: genera/comprueba pruebas de concepto relacionadas con CSRF.
+
+---
+
+[289] Clickjacking Tester
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Comprueba si una página puede ser vulnerable a técnicas de clickjacking.
+
+¿Qué es clickjacking?
+Engañar al usuario para que haga clic en algo diferente de lo que cree estar pulsando.
+
+---
+
+[334] CapTipper
+
+Categoría: análisis HTTP.
+
+¿Para qué sirve?
+Analiza determinadas capturas o archivos relacionados con tráfico HTTP.
+
+Conceptos: HTTP, tráfico, captura, análisis.
+
+---
+
+[339] w3af
+
+Significa: Web Application Attack and Audit Framework.
+
+¿Para qué sirve?
+Framework para auditoría de seguridad de aplicaciones web.
+
+Necesita: aplicación autorizada.
+
+🟠 Cuidado: algunas pruebas son activas.
+
+---
+
+[358] fuxploider
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Relacionado con la búsqueda de determinados vectores de explotación en aplicaciones web.
+
+Necesita: objetivo autorizado.
+
+---
+
+[481] Time Based Blind Sqli Tool
+
+Categoría: SQL Injection.
+
+¿Qué significa Blind SQLi?
+Una inyección SQL en la que la aplicación no muestra directamente los resultados de la consulta, por lo que la información se puede inferir mediante diferencias en el comportamiento, incluido el tiempo de respuesta.
+
+Necesita: aplicación vulnerable autorizada.
+
+🔴 Riesgo: SQLi puede comprometer datos y aplicaciones.
+
+---
+
+[521] inject html
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Relacionado con pruebas de inyección de contenido HTML.
+
+Concepto: HTML Injection.
+
+---
+
+05 — CMS
+
+[41] CMS map
+
+Categoría: CMS.
+
+¿Qué significa CMS?
+Content Management System.
+
+Es un sistema utilizado para administrar contenido de un sitio web.
+
+Ejemplos: WordPress, Joomla, Drupal.
+
+¿Para qué sirve CMSmap?
+Ayuda a identificar y analizar determinados sistemas CMS.
+
+---
+
+[23] WPseku
+
+Categoría: WordPress.
+
+¿Para qué sirve?
+Herramienta orientada a analizar instalaciones WordPress.
+
+Necesita: sitio WordPress autorizado.
+
+---
+
+[104] WPscan
+
+Categoría: WordPress.
+
+¿Para qué sirve?
+Analiza instalaciones WordPress para identificar información y posibles problemas de seguridad.
+
+Necesita: sitio autorizado.
+
+---
+
+[253] Joomscan
+
+Categoría: Joomla.
+
+¿Para qué sirve?
+Analiza instalaciones Joomla y busca información relacionada con su seguridad.
+
+Necesita: sitio Joomla autorizado.
+
+---
+
+[516] joomla addon hunter
+
+Categoría: Joomla.
+
+¿Para qué sirve?
+Busca información relacionada con extensiones/add-ons de Joomla.
+
+Necesita: instalación Joomla autorizada.
+
+---
+
+[461] djagocms
+
+Categoría: CMS web.
+
+¿Para qué sirve?
+Herramienta relacionada con análisis de CMS.
+
+---
+
+[336] WP lue
+
+Categoría: WordPress.
+
+¿Para qué sirve?
+Herramienta relacionada con WordPress y reconocimiento/análisis.
+
+---
+
+06 — SQL / BASES DE DATOS
+
+[06] viSQL
+
+Categoría: SQL Injection.
+
+¿Para qué sirve?
+Herramienta relacionada con la detección/explotación de vulnerabilidades SQLi.
+
+Necesita: aplicación autorizada.
+
+---
+
+[122] SQLiv
+
+Categoría: SQL Injection.
+
+¿Para qué sirve?
+Busca posibles objetivos o indicadores relacionados con SQL Injection.
+
+🟠 Uso exclusivamente autorizado.
+
+---
+
+[148] SQLmate
+
+Categoría: SQL Injection.
+
+¿Para qué sirve?
+Automatiza determinadas tareas relacionadas con SQLi.
+
+---
+
+[221] sqlimaker
+
+Categoría: SQL Injection.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas de SQLi.
+
+---
+
+[248] sqlscan
+
+Categoría: SQL Injection.
+
+¿Para qué sirve?
+Realiza comprobaciones relacionadas con SQLi.
+
+---
+
+[274] Termux lazysqlmap
+
+Categoría: automatización SQLmap.
+
+¿Para qué sirve?
+Facilita determinadas tareas relacionadas con SQLmap desde Termux.
+
+---
+
+[481] Time Based Blind Sqli Tool
+
+Categoría: Blind SQL Injection.
+
+¿Para qué sirve?
+Analiza determinados casos de SQLi basada en tiempo.
+
+---
+
+[226] md5 crack
+
+Categoría: análisis de hashes.
+
+¿Para qué sirve?
+Intenta encontrar valores que correspondan a determinados hashes MD5 mediante métodos de búsqueda/cracking.
+
+Necesita: hash.
+
+🟠 Debe utilizarse con hashes propios o de laboratorio.
+
+---
+
+[153] 1337Hash
+
+Categoría: hashes.
+
+¿Para qué sirve?
+Relacionado con identificación/cracking de hashes.
+
+Necesita: hash.
+
+---
+
+[229] Hashzer
+
+Categoría: hashes.
+
+¿Para qué sirve?
+Herramienta relacionada con análisis de hashes.
+
+---
+
+[297] FHX Hash Killer
+
+Categoría: hashes.
+
+¿Para qué sirve?
+Relacionado con recuperación/cracking de determinados hashes.
+
+---
+
+[141] pydictor
+
+Categoría: generación de diccionarios.
+
+¿Para qué sirve?
+Genera listas de posibles contraseñas o palabras para pruebas de seguridad.
+
+Necesita: parámetros para generar la lista.
+
+🟠 El uso de una lista contra cuentas reales sin autorización no está permitido.
+
+---
+
+[151] Goblin Word Generator
+
+Categoría: generación de palabras.
+
+¿Para qué sirve?
+Genera posibles palabras/cadenas que pueden utilizarse en pruebas de diccionario.
+
+---
+
+[154] PassGen
+
+Categoría: contraseñas.
+
+¿Para qué sirve?
+Genera contraseñas o cadenas aleatorias.
+
+🟢 También puede utilizarse para crear contraseñas fuertes.
+
+---
+
+07 — CREDENCIALES
+
+[113] Hydra
+
+Categoría: autenticación / pruebas de contraseñas.
+
+¿Para qué sirve?
+Automatiza pruebas de múltiples combinaciones de credenciales contra determinados servicios.
+
+Necesita: servicio autorizado y credenciales/listas de prueba.
+
+Conceptos: brute force, dictionary attack, autenticación.
+
+🟠 Cuidado: probar credenciales contra una cuenta ajena es acceso no autorizado.
+
+---
+
+[295] brutespray
+
+Categoría: automatización de pruebas de credenciales.
+
+¿Para qué sirve?
+Puede automatizar pruebas de autenticación utilizando información obtenida durante reconocimiento.
+
+🟠 Uso exclusivamente en sistemas autorizados.
+
+---
+
+[514] patator
+
+Categoría: pruebas de autenticación.
+
+¿Para qué sirve?
+Framework/herramienta para automatizar diferentes pruebas de credenciales.
+
+---
+
+[487] LaZagne
+
+Categoría: recuperación de credenciales almacenadas.
+
+¿Para qué sirve?
+Busca credenciales almacenadas localmente por determinadas aplicaciones.
+
+🔴 Muy sensible: puede recuperar información privada.
+
+---
+
+[303] Cr3dOv3r
+
+Categoría: credenciales.
+
+¿Para qué sirve?
+Ayuda a comprobar la reutilización/validez de determinadas credenciales en servicios.
+
+🟠 Debe utilizarse solamente con credenciales propias o autorizadas.
+
+---
+
+[505] net creds
+
+Categoría: credenciales de red.
+
+¿Para qué sirve?
+Relacionado con la identificación/recuperación de credenciales asociadas a determinados entornos de red.
+
+🔴 Información sensible.
+
+---
+
+[532] ridenum
+
+Categoría: enumeración.
+
+¿Para qué sirve?
+Relacionado con enumeración de usuarios/recursos en determinados servicios o entornos.
+
+🟠 Pentesting autorizado.
+
+---
+
+[207] f609 brute
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta orientada a pruebas de credenciales/fuerza bruta sobre el objetivo para el que fue creada.
+
+🔴 No utilizar contra cuentas o dispositivos ajenos.
+
+---
+
+[236] Android PIN Crack
+
+Categoría: recuperación/cracking de PIN.
+
+¿Para qué sirve?
+Relacionado con intentos de recuperar o probar PIN de Android.
+
+🔴 Alto riesgo cuando se utiliza sobre dispositivos ajenos.
+
+---
+
+[497] fire pwd
+
+Categoría: contraseñas.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas/recuperación de contraseñas.
+
+---
+
+[491] anti Bypass admin/bruteforce
+
+Categoría: autenticación.
+
+¿Para qué sirve?
+Relacionada con pruebas de bypass y fuerza bruta contra mecanismos de administración.
+
+🔴 Alto riesgo.
+
+---
+
+[367] Bruteforce Gmail
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta antigua orientada a pruebas de credenciales contra Gmail.
+
+🔴 No debe utilizarse contra cuentas de terceros.
+
+---
+
+[040] Gmail brute
+
+Categoría: fuerza bruta de credenciales.
+
+¿Para qué sirve?
+Herramienta antigua relacionada con intentos automatizados de autenticación.
+
+🔴 Alto riesgo.
+
+---
+
+[051] yahoo brute
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta antigua relacionada con intentos automatizados de autenticación en Yahoo.
+
+🔴 Alto riesgo.
+
+---
+
+[052] mail brute
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas automatizadas de credenciales de correo.
+
+🔴 Alto riesgo.
+
+---
+
+[053] HotmailBrute
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta antigua relacionada con intentos automatizados de autenticación en Hotmail.
+
+🔴 Alto riesgo.
+
+---
+
+[062] fbbrute
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta antigua relacionada con pruebas automatizadas de credenciales de Facebook.
+
+🔴 Alto riesgo.
+
+---
+
+[185] facebook brute force
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta orientada a intentar múltiples credenciales contra Facebook.
+
+🔴 Alto riesgo.
+
+---
+
+[542] dragonbrute_fb
+
+Categoría: fuerza bruta.
+
+¿Para qué sirve?
+Herramienta relacionada con intentos automatizados de credenciales en Facebook.
+
+🔴 Alto riesgo.
+
+---
+
+08 — PHISHING, SESIONES Y AUTENTICACIÓN
+
+[09] weeman
+
+Categoría: phishing/web.
+
+¿Para qué sirve?
+Herramienta asociada con creación de páginas utilizadas para técnicas de phishing.
+
+🔴 Puede utilizarse para robo de credenciales.
+
+---
+
+[099] QRLJacking
+
+Significa: Quick Response Login Jacking.
+
+¿Para qué sirve?
+Relacionado con ataques contra mecanismos de autenticación mediante códigos QR.
+
+🔴 Riesgo alto.
+
+---
+
+[126] SocialFish
+
+Categoría: phishing.
+
+¿Para qué sirve?
+Framework/herramienta relacionado con páginas de phishing.
+
+🔴 Puede capturar credenciales.
+
+---
+
+[359] evilginx
+
+Categoría: phishing / proxy de autenticación.
+
+¿Para qué sirve?
+Herramienta conocida por facilitar ataques de phishing capaces de interceptar determinados procesos de autenticación y sesiones.
+
+🔴 Muy alto riesgo.
+
+---
+
+[103] Cokie-stealer
+
+Categoría: stealer.
+
+¿Para qué sirve?
+Diseñado para intentar obtener cookies almacenadas.
+
+🔴 Robo de sesiones.
+
+---
+
+[269] Cookie stealer
+
+Categoría: robo de cookies.
+
+¿Para qué sirve?
+Busca obtener cookies que pueden contener información de sesión.
+
+🔴 Muy sensible.
+
+---
+
+[519] cookie jack
+
+Categoría: cookies/sesiones.
+
+¿Para qué sirve?
+Relacionado con técnicas de obtención o manipulación de cookies.
+
+🔴 Alto riesgo.
+
+---
+
+[469] App Icon Phishing
+
+Categoría: phishing Android.
+
+¿Para qué sirve?
+Relacionado con técnicas que hacen que una aplicación/página maliciosa parezca legítima mediante elementos visuales.
+
+🔴 Riesgo alto.
+
+---
+
+[242] Phising game
+
+Categoría: phishing.
+
+¿Para qué sirve?
+Herramienta asociada con páginas o mecanismos de phishing relacionados con juegos.
+
+🔴 Riesgo alto.
+
+---
+
+[441] FB Phising
+
+Categoría: phishing.
+
+¿Para qué sirve?
+Relacionado con páginas/métodos de phishing dirigidos a Facebook.
+
+🔴 Alto riesgo.
+
+---
+
+[379] PhEmail
+
+Categoría: phishing por correo.
+
+¿Para qué sirve?
+Relacionado con técnicas de phishing mediante correo electrónico.
+
+🔴 Alto riesgo.
+
+---
+
+09 — WI-FI
+
+[27] wifite
+
+Categoría: auditoría Wi-Fi.
+
+¿Para qué sirve?
+Automatiza diferentes tareas de auditoría de redes inalámbricas.
+
+Necesita: adaptador Wi-Fi compatible y una red autorizada.
+
+🟠 Cuidado: algunas funciones pueden interferir con redes.
+
+---
+
+[086] Airgeddon
+
+Categoría: auditoría Wi-Fi.
+
+¿Para qué sirve?
+Framework que reúne diferentes técnicas y herramientas para evaluar redes inalámbricas.
+
+Necesita: adaptador compatible y laboratorio/red autorizada.
+
+🟠 Riesgo elevado si se utiliza contra terceros.
+
+---
+
+[118] AutoPixieWps
+
+Categoría: WPS.
+
+¿Para qué sirve?
+Relacionado con pruebas de seguridad de WPS.
+
+Concepto: WPS es un mecanismo diseñado para facilitar la conexión de dispositivos a determinadas redes Wi-Fi.
+
+---
+
+[135] WifiBruteCrack
+
+Categoría: Wi-Fi / credenciales.
+
+¿Para qué sirve?
+Relacionado con pruebas de contraseñas de redes inalámbricas.
+
+🔴 Debe utilizarse únicamente en redes propias o autorizadas.
+
+---
+
+[136] WiFi-Pumpkin
+
+Categoría: Wi-Fi/MITM.
+
+¿Para qué sirve?
+Framework relacionado con auditorías de redes inalámbricas y determinadas técnicas de intermediación.
+
+🔴 Puede interceptar tráfico; utilizar solamente en laboratorio.
+
+---
+
+[165] wifi-hacker
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Conjunto de funciones relacionadas con auditoría/ataques contra redes inalámbricas.
+
+🔴 Alto riesgo.
+
+---
+
+[240] reaver wps fork t6x
+
+Categoría: WPS.
+
+¿Para qué sirve?
+Relacionado con pruebas de seguridad del protocolo WPS.
+
+🔴 Utilizar únicamente con redes propias/autorizadas.
+
+---
+
+[241] Fluxion
+
+Categoría: Wi-Fi/phishing.
+
+¿Para qué sirve?
+Framework asociado con auditorías Wi-Fi y técnicas de ingeniería social.
+
+🔴 Alto riesgo.
+
+---
+
+[307] iwmap
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Herramienta relacionada con identificación/análisis de redes inalámbricas.
+
+---
+
+[327] linset
+
+Categoría: Wi-Fi/ingeniería social.
+
+¿Para qué sirve?
+Framework asociado con auditorías de redes inalámbricas y técnicas de phishing.
+
+🔴 Alto riesgo.
+
+---
+
+[374] mang ARP
+
+Categoría: ARP/red local.
+
+¿Para qué sirve?
+Relacionado con técnicas basadas en ARP dentro de redes locales.
+
+🔴 Puede utilizarse para interferir o interceptar comunicaciones.
+
+---
+
+[399] wifigod
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Conjunto de funciones relacionadas con análisis/auditoría de redes inalámbricas.
+
+---
+
+[507] wifi jammer
+
+Categoría: interferencia Wi-Fi.
+
+¿Para qué sirve?
+Pretende interferir con comunicaciones inalámbricas.
+
+🔴 Muy alto riesgo y potencialmente ilegal fuera de entornos autorizados.
+
+---
+
+[509] wifi monitor
+
+Categoría: monitorización Wi-Fi.
+
+¿Para qué sirve?
+Permite trabajar con interfaces inalámbricas en modos utilizados para análisis y monitorización.
+
+Concepto: monitor mode.
+
+---
+
+10 — REDES Y TRÁFICO
+
+[130] Tcpdump
+
+Categoría: captura de paquetes.
+
+¿Para qué sirve?
+Captura y analiza tráfico de red.
+
+Necesita: una interfaz de red.
+
+Conceptos: paquetes, TCP, UDP, IP, tráfico.
+
+🟢 Excelente herramienta para aprender cómo funcionan las redes.
+
+---
+
+[378] Ettercap
+
+Categoría: análisis/MITM.
+
+¿Para qué sirve?
+Framework relacionado con análisis de tráfico y ataques de intermediario.
+
+🔴 Puede interceptar comunicaciones.
+
+---
+
+[540] Iptables
+
+Categoría: firewall.
+
+¿Para qué sirve?
+Permite controlar reglas de filtrado de tráfico en sistemas Linux compatibles.
+
+Analogía:
+Es el guardia de seguridad que decide qué tráfico entra o sale.
+
+🟢 Administración defensiva.
+
+---
+
+[523] arp ping detector
+
+Categoría: red local.
+
+¿Para qué sirve?
+Detecta hosts utilizando ARP.
+
+Conceptos: ARP, MAC, LAN.
+
+---
+
+[94] CyberScan
+
+Categoría: red.
+
+¿Para qué sirve?
+Reúne diferentes funciones de análisis de red.
+
+---
+
+[260] Port Witness
+
+Categoría: puertos.
+
+¿Para qué sirve?
+Relacionado con el análisis de puertos y servicios.
+
+---
+
+11 — ANDROID / APK
+
+[290] AndroBugs Framework
+
+Categoría: seguridad Android.
+
+¿Para qué sirve?
+Analiza aplicaciones Android buscando determinados problemas de seguridad.
+
+Necesita: APK.
+
+---
+
+[499] Andro Guard
+
+Categoría: análisis Android.
+
+¿Para qué sirve?
+Framework/librería para análisis de aplicaciones Android y formatos relacionados.
+
+---
+
+[467] dumpDex
+
+Categoría: Android/reverse engineering.
+
+¿Para qué sirve?
+Relacionado con extracción/análisis de archivos DEX.
+
+Concepto: DEX contiene código ejecutable utilizado por aplicaciones Android.
+
+---
+
+[315] apk binder
+
+Categoría: APK.
+
+¿Para qué sirve?
+Relacionado con la combinación/modificación de aplicaciones APK.
+
+🔴 Puede utilizarse para introducir código no deseado en aplicaciones.
+
+---
+
+[202] backdoor apk
+
+Categoría: malware Android.
+
+¿Para qué sirve?
+Relacionado con la creación/modificación de APK para incorporar una puerta trasera.
+
+🔴 Muy alto riesgo.
+
+---
+
+[276] Cam Stream V3
+
+Categoría: Android/cámara.
+
+¿Para qué sirve?
+Relacionado con transmisión de cámara desde un dispositivo.
+
+🔴 Extremadamente sensible si se utiliza sin consentimiento.
+
+---
+
+[403] android malware
+
+Categoría: malware.
+
+¿Para qué sirve?
+Conjunto relacionado con análisis/creación de malware Android.
+
+🔴 Muy alto riesgo.
+
+---
+
+[470] ida python
+
+Categoría: reverse engineering.
+
+¿Para qué sirve?
+Automatización mediante Python dentro del entorno de análisis de IDA.
+
+Conceptos: ingeniería inversa, binarios, análisis estático.
+
+---
+
+[480] firmware-analysis-toolkit
+
+Categoría: análisis de firmware.
+
+¿Para qué sirve?
+Analiza firmware de dispositivos para investigar su estructura y posibles problemas de seguridad.
+
+---
+
+[456] getdroid
+
+Categoría: Android.
+
+¿Para qué sirve?
+Conjunto de funciones relacionadas con dispositivos Android.
+
+---
+
+[472] android scripts
+
+Categoría: Android.
+
+¿Para qué sirve?
+Colección de scripts relacionados con tareas Android.
+
+---
+
+12 — EXPLOITS Y FRAMEWORKS
+
+[14] Metasploit
+
+Categoría: framework de pentesting.
+
+¿Para qué sirve?
+Permite investigar, comprobar y desarrollar pruebas de concepto relacionadas con vulnerabilidades.
+
+Conceptos: exploit, payload, módulo, sesión.
+
+🟠 Muy potente; utilizar en laboratorio o infraestructura autorizada.
+
+---
+
+[43] TheFatRat
+
+Categoría: payload/malware.
+
+¿Para qué sirve?
+Framework asociado con generación de payloads y técnicas de acceso remoto.
+
+🔴 Alto riesgo.
+
+---
+
+[220] PytheM
+
+Categoría: penetration testing.
+
+¿Para qué sirve?
+Framework/conjunto de herramientas orientadas a pruebas de penetración.
+
+---
+
+[223] PenBox penetration testing framework
+
+Categoría: pentesting.
+
+¿Para qué sirve?
+Framework que agrupa herramientas utilizadas durante pruebas de seguridad.
+
+---
+
+[273] 4wsectools
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Conjunto de herramientas relacionadas con pruebas de seguridad.
+
+---
+
+[345] Pentest tools
+
+Categoría: pentesting.
+
+¿Para qué sirve?
+Colección de herramientas para diferentes fases de pruebas de seguridad.
+
+---
+
+[346] Exploit
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Colección/herramienta relacionada con exploits.
+
+🔴 El resultado depende completamente del módulo utilizado.
+
+---
+
+[361] ExploitOnCLI
+
+Categoría: exploits.
+
+¿Para qué sirve?
+Permite trabajar con información/exploits desde la línea de comandos.
+
+---
+
+[377] Pentest Kit
+
+Categoría: pentesting.
+
+¿Para qué sirve?
+Colección de herramientas para pruebas de penetración.
+
+---
+
+[496] ptf
+
+Significa: Penetration Testers Framework.
+
+¿Para qué sirve?
+Framework para instalar y organizar herramientas utilizadas en pentesting.
+
+---
+
+[508] pymetasploit
+
+Categoría: Metasploit/Python.
+
+¿Para qué sirve?
+Permite interactuar con Metasploit mediante Python.
+
+---
+
+[530] setoolkitinstaller
+
+Categoría: instalación de herramientas.
+
+¿Para qué sirve?
+Relacionado con la instalación de Social Engineering Toolkit.
+
+---
+
+[096] setoolkit
+
+Significa: Social-Engineer Toolkit.
+
+¿Para qué sirve?
+Framework para pruebas de ingeniería social.
+
+🔴 Incluye capacidades relacionadas con phishing y otras técnicas sensibles.
+
+---
+
+[112] routersploit
+
+Categoría: pentesting de routers.
+
+¿Para qué sirve?
+Framework para investigar vulnerabilidades en routers y dispositivos de red.
+
+🟠 Utilizar únicamente contra equipos propios/autorizados.
+
+---
+
+[258] routersploitsn
+
+Categoría: routersploit.
+
+¿Para qué sirve?
+Relacionado con pruebas de seguridad de dispositivos de red.
+
+---
+
+13 — MALWARE, RAT, BACKDOORS Y BOTNETS
+
+[35] A-Rat
+
+Significa: Android Remote Administration Tool / RAT, según la versión.
+
+¿Para qué sirve?
+Relacionado con capacidades de administración/control remoto de Android.
+
+🔴 Puede convertirse en malware si se utiliza sin consentimiento.
+
+---
+
+[134] Weevely3
+
+Categoría: web shell.
+
+¿Para qué sirve?
+Framework relacionado con administración remota mediante una shell web.
+
+🔴 Puede proporcionar control remoto de un servidor comprometido.
+
+---
+
+[251] Kawai BotNET
+
+Categoría: botnet.
+
+¿Para qué sirve?
+Relacionado con redes de dispositivos controlados remotamente.
+
+🔴 Alto riesgo.
+
+---
+
+[272] Lolz RAT
+
+Categoría: RAT.
+
+¿Para qué sirve?
+Software de acceso remoto con características asociadas a control de dispositivos.
+
+🔴 Muy alto riesgo.
+
+---
+
+[331] gcat
+
+Categoría: backdoor/remote access.
+
+¿Para qué sirve?
+Herramienta asociada con comunicación y control remoto mediante técnicas encubiertas.
+
+🔴 Muy alto riesgo.
+
+---
+
+[353] cok-Rat
+
+Categoría: RAT.
+
+¿Para qué sirve?
+Relacionado con acceso/control remoto.
+
+🔴 Muy alto riesgo.
+
+---
+
+[411] Mirai Source Code
+
+Categoría: botnet IoT.
+
+¿Qué es Mirai?
+Una familia de malware conocida por comprometer dispositivos IoT y utilizarlos dentro de botnets.
+
+🔴 Muy alto riesgo.
+
+---
+
+[413] Mirai Iot BotNet
+
+Categoría: botnet.
+
+¿Para qué sirve?
+Relacionado con la infraestructura/código de Mirai.
+
+🔴 Muy alto riesgo.
+
+---
+
+[414] zeus Bot
+
+Categoría: malware/botnet.
+
+¿Qué es Zeus?
+Familia de malware conocida históricamente por robo de información y capacidades de botnet.
+
+🔴 Muy alto riesgo.
+
+---
+
+[434] bash rasomware
+
+Categoría: ransomware.
+
+¿Para qué sirve?
+Relacionado con demostraciones/código de ransomware escrito en Bash.
+
+🔴 Muy alto riesgo.
+
+---
+
+[490] Rasomware
+
+Categoría: ransomware.
+
+¿Para qué sirve?
+Herramienta relacionada con ransomware.
+
+🔴 Muy alto riesgo.
+
+---
+
+[353] cok-Rat
+
+Categoría: RAT.
+
+Significado: Remote Access Trojan.
+
+¿Qué hace conceptualmente?
+Permite capacidades de control remoto sobre un dispositivo cuando está instalado y activo.
+
+🔴 No utilizar contra dispositivos de terceros.
+
+---
+
+[417] Mesos Bitcoin Miner
+
+Categoría: cryptomining/malware.
+
+¿Para qué sirve?
+Relacionado con minería de criptomonedas mediante recursos del sistema.
+
+🔴 El uso de recursos de otra persona sin consentimiento es malicioso.
+
+---
+
+[438] Bitcoin Hacking Tools
+
+Categoría: herramientas relacionadas con criptomonedas.
+
+¿Para qué sirve?
+El nombre agrupa herramientas relacionadas con Bitcoin y seguridad.
+
+⚠️ El riesgo depende del componente concreto.
+
+---
+
+14 — DOS / DDOS / SPAM
+
+DOS
+
+Significa: Denial of Service.
+
+Intento de impedir o degradar la disponibilidad de un servicio.
+
+---
+
+DDOS
+
+Significa: Distributed Denial of Service.
+
+Una forma distribuida de DoS donde participan múltiples fuentes.
+
+Analogía:
+
+DoS:
+
+"1,000 personas → una puerta"
+
+DDoS:
+
+"100,000 personas → una puerta"
+
+La puerta termina saturada.
+
+---
+
+[15] xerxesDDoS
+
+Herramienta relacionada con ataques de denegación de servicio.
+
+🔴 Alto riesgo.
+
+---
+
+[16] hammerDDoS
+
+Herramienta relacionada con generación de tráfico para DoS/DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[17] hulkDDoS
+
+Herramienta relacionada con HTTP DoS.
+
+🔴 Alto riesgo.
+
+---
+
+[18] iLuckyDDoS
+
+Herramienta relacionada con DoS/DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[19] pentmenuDDoS
+
+Framework/script con funciones relacionadas con pruebas de denegación de servicio.
+
+🔴 Utilizar únicamente en laboratorio.
+
+---
+
+[20] torshamer
+
+Herramienta relacionada con generación de tráfico/DoS mediante Tor.
+
+🔴 Alto riesgo.
+
+---
+
+[21] GoldenEye
+
+Herramienta conocida por pruebas/ataques HTTP DoS.
+
+🔴 No utilizar contra servidores ajenos.
+
+---
+
+[37] LiteDDoS
+
+Herramienta relacionada con DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[48] slowloris
+
+Categoría: HTTP DoS.
+
+¿Para qué sirve?
+Realiza una técnica de denegación de servicio basada en mantener conexiones HTTP abiertas.
+
+🔴 Debe utilizarse únicamente en un servidor de laboratorio.
+
+---
+
+[65] spam HooqTv
+
+Categoría: spam.
+
+¿Para qué sirve?
+Relacionado con envío automatizado de mensajes.
+
+🔴 El spam masivo puede afectar servicios y usuarios.
+
+---
+
+[66] SpazSMS
+
+Categoría: SMS spam.
+
+¿Para qué sirve?
+Relacionado con automatización/envío masivo de SMS.
+
+🔴 Alto riesgo.
+
+---
+
+[95] Egyptian sms spammer
+
+Categoría: SMS spam.
+
+¿Para qué sirve?
+Automatización de envíos masivos de SMS.
+
+🔴 Alto riesgo.
+
+---
+
+[116] Email bomber
+
+Categoría: spam de correo.
+
+¿Para qué sirve?
+Automatiza grandes cantidades de correos.
+
+🔴 Alto riesgo.
+
+---
+
+[117] gcospam
+
+Categoría: spam.
+
+¿Para qué sirve?
+Automatización de mensajes/envíos.
+
+🔴 Alto riesgo.
+
+---
+
+[123] new-spammer
+
+Categoría: spam.
+
+¿Para qué sirve?
+Herramienta de envío automatizado.
+
+🔴 Alto riesgo.
+
+---
+
+[156] PlanetworkDDoS
+
+Categoría: DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[159] Fl00d & Fl00d2
+
+Categoría: flood/DoS.
+
+¿Qué significa flood?
+Generación masiva de tráfico o solicitudes.
+
+🔴 Alto riesgo.
+
+---
+
+[190] Box spam
+
+Categoría: spam.
+
+🔴 Alto riesgo.
+
+---
+
+[193] Bull Attack
+
+Categoría: ataque de red/servicio.
+
+🔴 Requiere especial cuidado.
+
+---
+
+[196] IP Attack
+
+Categoría: ataque relacionado con IP.
+
+🔴 La función concreta depende de la implementación.
+
+---
+
+[201] ddos script
+
+Categoría: DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[224] smsid go
+
+Categoría: SMS.
+
+¿Para qué sirve?
+Relacionado con automatización de mensajes SMS.
+
+---
+
+[235] spammer.sys
+
+Categoría: spam.
+
+🔴 Alto riesgo.
+
+---
+
+[243] ANR spam
+
+Categoría: spam.
+
+🔴 Alto riesgo.
+
+---
+
+[244] AVAR spam
+
+Categoría: spam.
+
+🔴 Alto riesgo.
+
+---
+
+[267] LITEDDOS
+
+Categoría: DDoS.
+
+🔴 Alto riesgo.
+
+---
+
+[285] dost attack
+
+Categoría: DoS.
+
+🔴 Alto riesgo.
+
+---
+
+[301] spam test
+
+Categoría: pruebas de spam.
+
+🟠 Debe limitarse a entornos controlados.
+
+---
+
+[366] Multi spam
+
+Categoría: spam automatizado.
+
+🔴 Alto riesgo.
+
+---
+
+[371] dhcpdorf
+
+Categoría: red/DHCP.
+
+¿Para qué sirve?
+Relacionado con pruebas o manipulación de tráfico DHCP.
+
+🟠 Utilizar solamente en laboratorio.
+
+---
+
+[445] Overload DoS
+
+Categoría: DoS.
+
+🔴 Alto riesgo.
+
+---
+
+[493] Samsung TV DoS Attack
+
+Categoría: DoS.
+
+¿Para qué sirve?
+Relacionado con ataques de denegación de servicio contra determinados televisores Samsung.
+
+🔴 No utilizar contra dispositivos ajenos.
+
+---
+
+15 — BOTNETS, BOTS Y AUTOMATIZACIÓN
+
+[042] instabot
+
+Categoría: automatización de Instagram.
+
+¿Para qué sirve?
+Automatiza determinadas acciones relacionadas con Instagram.
+
+⚠️ Puede infringir las reglas de la plataforma dependiendo del uso.
+
+---
+
+[079] botFb BangDjon
+
+Categoría: bot de Facebook.
+
+¿Para qué sirve?
+Automatización de determinadas acciones en Facebook.
+
+---
+
+[121] CrewBOT
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización mediante bots.
+
+---
+
+[176] bot tg personal
+
+Categoría: Telegram bot.
+
+¿Para qué sirve?
+Automatización de funciones de Telegram.
+
+🟢 Puede utilizarse legítimamente para bots propios.
+
+---
+
+[178] Bot line
+
+Categoría: bot de LINE.
+
+¿Para qué sirve?
+Automatización de funciones de LINE.
+
+---
+
+[179] Bot line (python3)
+
+Categoría: bot LINE/Python.
+
+¿Para qué sirve?
+Automatización mediante Python.
+
+---
+
+[180] Koplaxs5Bot
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización de determinadas acciones mediante un bot.
+
+---
+
+[204] Python Twitter Bot
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización de acciones relacionadas con Twitter/X.
+
+---
+
+[251] Kawai BotNET
+
+Categoría: botnet.
+
+🔴 Malware/infraestructura de control remoto.
+
+---
+
+[265] Instagram BOT
+
+Categoría: automatización.
+
+¿Para qué sirve?
+Automatiza determinadas acciones relacionadas con Instagram.
+
+---
+
+[344] Auto Tweet
+
+Categoría: automatización de Twitter/X.
+
+¿Para qué sirve?
+Automatiza publicaciones.
+
+---
+
+[382] facenotify
+
+Categoría: automatización/notificaciones.
+
+¿Para qué sirve?
+Relacionado con automatización de notificaciones de Facebook.
+
+---
+
+[388] choicebot
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización de determinadas tareas.
+
+---
+
+[389] python cocial auth
+
+Categoría: automatización/autenticación social.
+
+¿Para qué sirve?
+Relacionado con automatización mediante Python y servicios sociales.
+
+---
+
+[420] Bot Exploiter
+
+Categoría: bot/explotación.
+
+🔴 Riesgo elevado dependiendo del módulo.
+
+---
+
+[421] tweetbot-max
+
+Categoría: automatización de Twitter/X.
+
+¿Para qué sirve?
+Automatiza acciones relacionadas con Twitter/X.
+
+---
+
+[432] Bot TroxSelf
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización/bot.
+
+⚠️ El riesgo depende de la función.
+
+---
+
+[446] Facebook messeger Bot
+
+Categoría: bot de Messenger.
+
+¿Para qué sirve?
+Automatiza determinadas interacciones de Messenger.
+
+---
+
+[459] youbot
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización.
+
+---
+
+[477] nomadgram
+
+Categoría: automatización de Instagram.
+
+¿Para qué sirve?
+Automatización de acciones relacionadas con Instagram.
+
+---
+
+16 — PRIVACIDAD, TOR Y PROXIES
+
+[164] tor
+
+Categoría: privacidad.
+
+¿Para qué sirve?
+Permite enrutar tráfico mediante la red Tor.
+
+Conceptos: nodos, anonimización, privacidad, circuito.
+
+🟢 Puede utilizarse legítimamente para privacidad.
+
+---
+
+[068] ngrok
+
+Categoría: túnel.
+
+¿Para qué sirve?
+Permite exponer determinados servicios locales mediante un túnel.
+
+Analogía:
+Tienes un servidor dentro de tu casa y creas un “camino” temporal para acceder a él desde fuera.
+
+🟢 Muy útil para desarrollo.
+
+🟠 Debes proteger el servicio que expongas.
+
+---
+
+[510] elite proxy finder
+
+Categoría: proxies.
+
+¿Para qué sirve?
+Busca proxies disponibles.
+
+⚠️ Un proxy de terceros puede registrar o manipular tráfico.
+
+---
+
+[177] ip thrower
+
+Categoría: red/IP.
+
+¿Para qué sirve?
+Herramienta relacionada con información/manipulación de direcciones IP.
+
+🟠 La función exacta depende de la versión.
+
+---
+
+17 — LINUX, TERMUX Y SISTEMAS
+
+[031] termux sudo
+
+Categoría: Termux/Linux.
+
+¿Para qué sirve?
+Relacionada con mecanismos similares a "sudo" para ejecutar comandos con privilegios cuando el entorno lo permite.
+
+⚠️ En Android, tener Termux no significa automáticamente tener acceso root.
+
+---
+
+[033] TermuxUbuntu
+
+Categoría: Linux en Termux.
+
+¿Para qué sirve?
+Instala/ejecuta un entorno Ubuntu dentro de Termux mediante técnicas de virtualización/emulación de espacio de usuario.
+
+---
+
+[084] TermuxFedora
+
+Categoría: Linux en Termux.
+
+¿Para qué sirve?
+Permite preparar un entorno Fedora dentro de Termux.
+
+---
+
+[100] termux archlinux
+
+Categoría: Linux.
+
+¿Para qué sirve?
+Instala/prepara Arch Linux dentro de Termux.
+
+---
+
+[133] Arch-Linux (setup)
+
+Categoría: Linux.
+
+¿Para qué sirve?
+Configuración de Arch Linux.
+
+---
+
+[139] Chrooted termux
+
+Categoría: Linux/Termux.
+
+¿Qué significa chroot?
+Cambiar la raíz aparente de un proceso para trabajar dentro de otro árbol de archivos.
+
+---
+
+[158] Nethunter in Termux
+
+Categoría: seguridad/Linux/Android.
+
+¿Para qué sirve?
+Relacionado con Kali NetHunter y su utilización dentro del entorno Termux.
+
+---
+
+[162] kali termux (modif termux)
+
+Categoría: Linux/Termux.
+
+¿Para qué sirve?
+Modifica/prepara Termux para utilizar herramientas o componentes de Kali.
+
+---
+
+[194] Kali Linux on Termux
+
+Categoría: Linux.
+
+¿Para qué sirve?
+Prepara un entorno Kali Linux relacionado con Termux.
+
+---
+
+[197] Termux OS
+
+Categoría: Termux.
+
+¿Para qué sirve?
+Personalización/entorno de Termux.
+
+---
+
+[231] termux go
+
+Categoría: Termux/Go.
+
+¿Para qué sirve?
+Relacionado con instalación/configuración de Go en Termux.
+
+---
+
+[263] Termux Alpine
+
+Categoría: Linux.
+
+¿Para qué sirve?
+Permite utilizar un entorno Alpine Linux dentro de Termux.
+
+---
+
+[264] Tmux Bunch
+
+Categoría: terminal.
+
+¿Qué es tmux?
+Multiplexor de terminal que permite tener varias sesiones/paneles dentro de una terminal.
+
+---
+
+[299] termux packages
+
+Categoría: Termux.
+
+¿Para qué sirve?
+Relacionado con paquetes de Termux.
+
+---
+
+[350] Termux-Mpv
+
+Categoría: multimedia.
+
+¿Para qué sirve?
+Relacionado con utilizar MPV desde Termux.
+
+---
+
+[365] Termux A
+
+Categoría: Termux.
+
+¿Para qué sirve?
+Herramienta/colección relacionada con Termux.
+
+---
+
+[372] deskcon Desktop
+
+Categoría: escritorio.
+
+¿Para qué sirve?
+Relacionado con integración de escritorio/terminal.
+
+---
+
+[397] ash
+
+Categoría: shell.
+
+¿Qué es una shell?
+Programa que interpreta comandos.
+
+---
+
+[435] Good Terminal
+
+Categoría: terminal.
+
+¿Para qué sirve?
+Personalización/utilidades de terminal.
+
+---
+
+[449] Pokemon Terminal
+
+Categoría: personalización.
+
+¿Para qué sirve?
+Personaliza la apariencia de la terminal.
+
+---
+
+[504] Termux Style
+
+Categoría: personalización.
+
+¿Para qué sirve?
+Permite modificar aspectos visuales de Termux.
+
+---
+
+[522] bashrc
+
+Categoría: Bash.
+
+¿Qué es ".bashrc"?
+Archivo utilizado para configurar determinados comportamientos de Bash al iniciar una shell interactiva.
+
+---
+
+18 — EDITORES Y PROGRAMACIÓN
+
+[072] vim editor
+
+Categoría: editor de texto.
+
+¿Para qué sirve?
+Editar archivos desde la terminal.
+
+---
+
+[140] nano editor
+
+Categoría: editor.
+
+¿Para qué sirve?
+Editor de texto sencillo para terminal.
+
+---
+
+[147] vim text editor
+
+Categoría: editor.
+
+¿Para qué sirve?
+Edición de archivos mediante Vim.
+
+---
+
+[106] python2
+
+Categoría: programación.
+
+¿Para qué sirve?
+Ejecutar programas escritos para Python 2.
+
+⚠️ Python 2 está obsoleto; muchos proyectos modernos requieren Python 3.
+
+---
+
+[392] python
+
+Categoría: programación.
+
+¿Para qué sirve?
+Lenguaje de programación y entorno de ejecución.
+
+---
+
+[181] termux create package
+
+Categoría: desarrollo.
+
+¿Para qué sirve?
+Relacionado con creación/empaquetado de paquetes para Termux.
+
+---
+
+[340] Python Learning
+
+Categoría: aprendizaje.
+
+¿Para qué sirve?
+Material/herramientas para aprender Python.
+
+---
+
+[348] Python BlackHat (book)
+
+Categoría: aprendizaje de Python/ciberseguridad.
+
+¿Para qué sirve?
+Material educativo relacionado con Python aplicado a seguridad.
+
+---
+
+[349] PythonPenetration Testing Cookbook
+
+Categoría: aprendizaje/pentesting.
+
+¿Para qué sirve?
+Material educativo sobre Python y pruebas de penetración.
+
+---
+
+[245] genscript
+
+Categoría: programación.
+
+¿Para qué sirve?
+Generación de scripts.
+
+---
+
+[473] golang loader assist
+
+Categoría: Go/programación.
+
+¿Para qué sirve?
+Relacionado con desarrollo/carga de programas en Go.
+
+⚠️ El término “loader” puede aparecer también en malware; revisar siempre el código antes de ejecutar.
+
+---
+
+[474] random scripts
+
+Categoría: scripts.
+
+¿Para qué sirve?
+Colección de scripts diversos.
+
+🟠 Nunca ejecutar un script desconocido sin revisar su código.
+
+---
+
+19 — UTILIDADES VARIAS
+
+[004] LITESPAM
+
+Categoría: spam.
+
+🔴 Automatización de mensajes/envíos.
+
+---
+
+[005] Hakku
+
+Categoría: framework/colección de seguridad.
+
+¿Para qué sirve?
+Agrupa diferentes herramientas relacionadas con seguridad.
+
+---
+
+[008] hunner
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas de vulnerabilidades web.
+
+---
+
+[012] HatClound
+
+Categoría: herramienta de seguridad/automatización.
+
+¿Para qué sirve?
+El funcionamiento concreto depende de la versión incluida en DarkFly.
+
+---
+
+[013] brutal
+
+Categoría: fuerza bruta.
+
+🔴 Puede utilizarse para pruebas de credenciales.
+
+---
+
+[022] katoolin
+
+Categoría: instalación de herramientas.
+
+¿Para qué sirve?
+Históricamente utilizado para instalar herramientas de Kali Linux en sistemas Debian/Ubuntu.
+
+⚠️ Es un proyecto antiguo y puede tener problemas de compatibilidad.
+
+---
+
+[025] Cl0neMast3r
+
+Categoría: instalación/colección de herramientas Git.
+
+¿Para qué sirve?
+Ayuda a clonar/instalar diferentes repositorios o herramientas.
+
+---
+
+[026] Pybelt
+
+Categoría: Python/seguridad.
+
+¿Para qué sirve?
+Conjunto de utilidades relacionadas con Python y seguridad.
+
+---
+
+[029] MBF facebook
+
+Categoría: Facebook/credenciales.
+
+🔴 Herramienta antigua asociada con fuerza bruta.
+
+---
+
+[036] Santet online
+
+Categoría: herramienta web/online.
+
+¿Para qué sirve?
+El propósito exacto depende de la implementación incluida.
+
+---
+
+[039] admin finder
+
+Categoría: reconocimiento web.
+
+¿Para qué sirve?
+Busca posibles rutas/paneles de administración.
+
+🟠 Encontrar un panel no implica autorización para acceder.
+
+---
+
+[045] NETattack
+
+Categoría: red.
+
+¿Para qué sirve?
+Conjunto de funciones relacionadas con ataques/análisis de red.
+
+🔴 Revisar cuidadosamente antes de utilizar.
+
+---
+
+[046] NETattack2
+
+Categoría: red.
+
+¿Para qué sirve?
+Versión/continuación de herramientas relacionadas con ataques de red.
+
+🔴 Alto cuidado.
+
+---
+
+[047] PyBozoCrack
+
+Categoría: cracking.
+
+¿Para qué sirve?
+Relacionado con recuperación/cracking de contraseñas o hashes.
+
+🔴 Utilizar solamente con material propio.
+
+---
+
+[050] JEMBOD
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta antigua incluida en DarkFly; su función exacta depende de la versión.
+
+---
+
+[055] blackHydra
+
+Categoría: credenciales.
+
+¿Para qué sirve?
+Interfaz/automatización relacionada con Hydra.
+
+🔴 Alto cuidado.
+
+---
+
+[057] Xshell
+
+Categoría: shell/terminal.
+
+¿Para qué sirve?
+Herramienta relacionada con terminales/shell.
+
+---
+
+[058] cupp
+
+Significa: Common User Passwords Profiler.
+
+¿Para qué sirve?
+Genera listas de posibles contraseñas basándose en información proporcionada.
+
+Concepto: password profiling.
+
+🟠 Debe utilizarse para auditorías propias/laboratorio.
+
+---
+
+[059] blackbox
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Colección de funciones relacionadas con pruebas de seguridad.
+
+---
+
+[060] ko-dork
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Automatiza búsquedas mediante operadores tipo Google Dork.
+
+---
+
+[064] game oray
+
+Categoría: herramienta/juego.
+
+¿Para qué sirve?
+Relacionado con entretenimiento/utilidades.
+
+---
+
+[067] WFDroid termux
+
+Categoría: Android/Termux.
+
+¿Para qué sirve?
+Herramienta relacionada con Termux/Android.
+
+---
+
+[070] Spyder
+
+Categoría: Python.
+
+¿Para qué sirve?
+Entorno de desarrollo para Python.
+
+🟢 No es malware por sí mismo.
+
+---
+
+[071] lokomedia
+
+Categoría: herramienta web.
+
+¿Para qué sirve?
+Herramienta antigua incluida en DarkFly.
+
+---
+
+[076] ToolsBox Exploiter
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Colección de herramientas para pruebas de explotación.
+
+🔴 Revisar cada módulo antes de usar.
+
+---
+
+[078] browsing
+
+Categoría: navegación.
+
+¿Para qué sirve?
+Navegación web.
+
+---
+
+[080] spamer Grab
+
+Categoría: spam.
+
+🔴 Automatización de envíos.
+
+---
+
+[081] diejoubu
+
+Categoría: herramienta de seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly; función dependiente de la versión.
+
+---
+
+[082] IG-private
+
+Categoría: Instagram.
+
+¿Para qué sirve?
+Herramienta relacionada con cuentas privadas de Instagram.
+
+🔴 Cuidado con cualquier función destinada a evadir controles de privacidad.
+
+---
+
+[085] meisha
+
+Categoría: herramienta de seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly; función dependiente de la implementación.
+
+---
+
+[088] BruteXSS
+
+Categoría: XSS.
+
+¿Qué significa XSS?
+Cross-Site Scripting.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas de vulnerabilidades XSS.
+
+🟠 Utilizar sobre aplicaciones propias/autorizadas.
+
+---
+
+[090] killchain
+
+Categoría: seguridad.
+
+¿Qué significa Kill Chain?
+Modelo que describe diferentes etapas de una intrusión.
+
+Analogía:
+Reconocimiento → acceso → ejecución → persistencia → objetivo.
+
+---
+
+[091] dedsploit
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Colección de funciones relacionadas con exploits.
+
+---
+
+[097] Wifresti
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Herramienta relacionada con auditoría inalámbrica.
+
+---
+
+[101] hacktronian
+
+Categoría: colección de herramientas.
+
+¿Para qué sirve?
+Framework/colección de herramientas de seguridad.
+
+---
+
+[102] Gasmask
+
+Categoría: red/DNS.
+
+¿Para qué sirve?
+Herramienta relacionada con configuración/manipulación de DNS.
+
+---
+
+[107] Trity
+
+Categoría: seguridad web/reconocimiento.
+
+¿Para qué sirve?
+Colección de funciones de reconocimiento y pruebas.
+
+---
+
+[108] BadMod
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Relacionado con análisis/explotación de sitios web.
+
+---
+
+[109] wifiphister
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Herramienta relacionada con auditoría inalámbrica.
+
+🔴 Puede incluir técnicas de phishing/intercepción.
+
+---
+
+[111] TwiterSniper
+
+Categoría: Twitter/X.
+
+¿Para qué sirve?
+Herramienta relacionada con automatización/búsqueda en Twitter/X.
+
+---
+
+[114] Txt-tool
+
+Categoría: archivos de texto.
+
+¿Para qué sirve?
+Utilidades relacionadas con procesamiento de archivos de texto.
+
+---
+
+[115] Termux-api
+
+Categoría: Android/Termux.
+
+¿Para qué sirve?
+Permite que scripts de Termux interactúen con funciones del dispositivo Android.
+
+Ejemplos conceptuales: batería, sensores, notificaciones, etc.
+
+🟢 Muy útil para automatización legítima.
+
+---
+
+[119] the-fake
+
+Categoría: spam/defacement.
+
+🔴 Puede realizar acciones ofensivas dependiendo de la función.
+
+---
+
+[120] AnonHacker-Tool
+
+Categoría: colección de seguridad.
+
+¿Para qué sirve?
+Conjunto de herramientas de seguridad.
+
+---
+
+[124] Email-Acount
+
+Categoría: correo electrónico.
+
+¿Para qué sirve?
+Herramienta relacionada con cuentas/correo.
+
+---
+
+[125] fb-autoreaction
+
+Categoría: automatización Facebook.
+
+¿Para qué sirve?
+Automatiza reacciones.
+
+⚠️ Puede violar las políticas de la plataforma.
+
+---
+
+[128] Shellstack
+
+Categoría: shell.
+
+¿Para qué sirve?
+Herramientas relacionadas con shells.
+
+---
+
+[129] Breacher
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Relacionado con identificación/explotación de paneles o servicios.
+
+🔴 Uso autorizado.
+
+---
+
+[132] Umbrella
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly; función depende de la implementación.
+
+---
+
+[137] wirespy
+
+Categoría: análisis de tráfico.
+
+¿Para qué sirve?
+Relacionado con monitorización/análisis de comunicaciones de red.
+
+---
+
+[138] Pemulung BTC
+
+Categoría: Bitcoin.
+
+¿Para qué sirve?
+Herramienta relacionada con Bitcoin.
+
+---
+
+[144] Tembak-XL
+
+Categoría: telecomunicaciones.
+
+¿Para qué sirve?
+Herramienta relacionada con servicios de telefonía XL.
+
+🔴 Revisar cuidadosamente antes de utilizar.
+
+---
+
+[145] indonesia Worlist
+
+Categoría: diccionario.
+
+¿Para qué sirve?
+Lista de palabras utilizada para pruebas de contraseñas/búsquedas.
+
+---
+
+[146] install thefuck
+
+Categoría: terminal.
+
+¿Qué es TheFuck?
+Herramienta que ayuda a corregir errores comunes al introducir comandos.
+
+🟢 Utilidad de terminal.
+
+---
+
+[149] FTP
+
+Significa: File Transfer Protocol.
+
+¿Para qué sirve?
+Transferencia de archivos entre cliente y servidor.
+
+Conceptos: servidor, cliente, puerto, autenticación.
+
+---
+
+[150] elpscrk
+
+Categoría: cracking.
+
+🔴 Relacionado con pruebas de contraseñas.
+
+---
+
+[152] EvilURL
+
+Categoría: phishing/URLs.
+
+¿Para qué sirve?
+Relacionado con creación de URLs que pueden resultar engañosas visualmente.
+
+🔴 Puede utilizarse para phishing.
+
+---
+
+[155] wtf
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta de terminal/utilidad incluida en DarkFly.
+
+---
+
+[169] webCode
+
+Categoría: desarrollo web.
+
+¿Para qué sirve?
+Herramienta relacionada con código/desarrollo web.
+
+---
+
+[171] onioff
+
+Categoría: Tor/.onion.
+
+¿Para qué sirve?
+Relacionado con identificación/análisis de servicios onion.
+
+---
+
+[174] zarp
+
+Categoría: red.
+
+¿Para qué sirve?
+Framework de ataque/análisis de redes locales.
+
+🔴 Puede realizar técnicas de interceptación.
+
+---
+
+[175] autobackup
+
+Categoría: copias de seguridad.
+
+¿Para qué sirve?
+Automatiza backups.
+
+🟢 Uso defensivo/administrativo.
+
+---
+
+[187] CripTOOLs
+
+Categoría: criptografía.
+
+¿Para qué sirve?
+Colección de herramientas relacionadas con criptografía.
+
+---
+
+[188] Box Coder
+
+Categoría: programación.
+
+¿Para qué sirve?
+Herramienta relacionada con código/programación.
+
+---
+
+[189] Box Coder V.2
+
+Categoría: programación.
+
+¿Para qué sirve?
+Versión de Box Coder.
+
+---
+
+[191] Termux boxes
+
+Categoría: personalización.
+
+¿Para qué sirve?
+Genera cajas/formato visual para terminal.
+
+---
+
+[192] BullTools
+
+Categoría: colección de herramientas.
+
+¿Para qué sirve?
+Conjunto de utilidades de seguridad.
+
+---
+
+[198] indonesian nlp playground
+
+Categoría: NLP.
+
+¿Qué significa NLP?
+Natural Language Processing.
+
+Procesamiento de lenguaje natural.
+
+---
+
+[199] sontekan
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[200] givemeakey
+
+Categoría: claves/credenciales.
+
+¿Para qué sirve?
+Relacionado con generación/obtención de claves según implementación.
+
+---
+
+[203] termux scripts
+
+Categoría: scripts.
+
+¿Para qué sirve?
+Colección de scripts para Termux.
+
+---
+
+[205] nikto sym fix
+
+Categoría: Nikto.
+
+¿Para qué sirve?
+Corrección/compatibilidad relacionada con Nikto.
+
+---
+
+[206] Swapcli
+
+Categoría: memoria.
+
+¿Qué es swap?
+Espacio utilizado como memoria virtual cuando la RAM disponible no es suficiente.
+
+---
+
+[209] defid notifier
+
+Categoría: notificaciones.
+
+¿Para qué sirve?
+Herramienta relacionada con notificaciones.
+
+---
+
+[227] MamangKey
+
+Categoría: claves/seguridad.
+
+¿Para qué sirve?
+Herramienta de seguridad incluida en DarkFly.
+
+---
+
+[228] myenc
+
+Categoría: cifrado.
+
+¿Para qué sirve?
+Relacionado con cifrado/encoding de información.
+
+---
+
+[230] error Cyber tool
+
+Categoría: herramienta de seguridad.
+
+¿Para qué sirve?
+Colección/utilidad de seguridad.
+
+---
+
+[232] Bolang
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[233] meTAInstall
+
+Categoría: instalación.
+
+¿Para qué sirve?
+Automatiza instalación/configuración de herramientas.
+
+---
+
+[237] sir
+
+Categoría: herramienta de seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[239] SH33LL
+
+Categoría: shell.
+
+¿Para qué sirve?
+Herramienta relacionada con shells/comandos.
+
+---
+
+[250] Greenreaper
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[252] lhst
+
+Categoría: herramienta de seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[254] shellnoob
+
+Categoría: shell/pentesting.
+
+¿Para qué sirve?
+Relacionado con generación o análisis de shellcode.
+
+🔴 El shellcode puede utilizarse en explotación.
+
+---
+
+[255] FBUPv2
+
+Categoría: Facebook.
+
+¿Para qué sirve?
+Herramienta relacionada con Facebook.
+
+---
+
+[256] ufonet
+
+Categoría: DDoS.
+
+¿Para qué sirve?
+Framework relacionado con ataques de denegación de servicio mediante redes de bots.
+
+🔴 Alto riesgo.
+
+---
+
+[257] DSSSt
+
+Categoría: seguridad web.
+
+¿Para qué sirve?
+Herramienta relacionada con análisis de aplicaciones web.
+
+---
+
+[261] icloud
+
+Categoría: cuenta/servicio.
+
+¿Para qué sirve?
+Herramienta relacionada con iCloud.
+
+🔴 Cualquier función de acceso a cuentas ajenas es no autorizada.
+
+---
+
+[262] GSH ToolBox V.1
+
+Categoría: colección.
+
+¿Para qué sirve?
+Conjunto de herramientas.
+
+---
+
+[266] Free Vote
+
+Categoría: automatización/votaciones.
+
+¿Para qué sirve?
+Automatiza votaciones.
+
+🔴 Puede manipular sistemas de votación.
+
+---
+
+[268] My Server
+
+Categoría: servidor.
+
+¿Para qué sirve?
+Herramienta relacionada con creación/gestión de servidor.
+
+---
+
+[270] LITEFONT
+
+Categoría: terminal.
+
+¿Para qué sirve?
+Personalización de fuentes.
+
+---
+
+[271] LITESCRIPT
+
+Categoría: scripts.
+
+¿Para qué sirve?
+Automatización mediante scripts.
+
+---
+
+[275] ies Deface
+
+Categoría: defacement.
+
+¿Qué significa defacement?
+Modificar una página web sin autorización.
+
+🔴 Actividad ofensiva.
+
+---
+
+[277] XEIT Cyber
+
+Categoría: ciberseguridad.
+
+¿Para qué sirve?
+Colección de herramientas de seguridad.
+
+---
+
+[278] PHP Back Connector
+
+Categoría: backdoor/web shell.
+
+🔴 Puede proporcionar acceso remoto a un servidor.
+
+---
+
+[280] thanatos archer
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[281] Dark Sploit
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Colección/framework de exploits.
+
+🔴 Alto cuidado.
+
+---
+
+[283] a2sv
+
+Categoría: SSL/TLS.
+
+¿Para qué sirve?
+Analiza configuraciones relacionadas con SSL/TLS.
+
+🟢 Útil para auditoría.
+
+---
+
+[284] Optiva Framework
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Framework de herramientas de seguridad.
+
+---
+
+[286] Heart Bleed
+
+Categoría: vulnerabilidad.
+
+¿Qué es Heartbleed?
+Una vulnerabilidad histórica de OpenSSL que podía permitir la exposición de datos de memoria bajo determinadas condiciones.
+
+🔴 Debe estudiarse en laboratorio.
+
+---
+
+[288] Debinject
+
+Categoría: inyección.
+
+¿Para qué sirve?
+Relacionado con técnicas de inyección.
+
+🔴 El uso depende del objetivo.
+
+---
+
+[291] Termux speak
+
+Categoría: Android/Termux.
+
+¿Para qué sirve?
+Permite utilizar funciones de texto a voz desde Termux.
+
+🟢 Utilidad.
+
+---
+
+[292] tmvenom
+
+Categoría: payload.
+
+¿Para qué sirve?
+Relacionado con generación de payloads.
+
+🔴 Alto riesgo.
+
+---
+
+[293] Termux Lazyscript
+
+Categoría: colección.
+
+¿Para qué sirve?
+Automatiza instalación/ejecución de herramientas.
+
+---
+
+[294] Gloom Framework
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Framework de herramientas de seguridad.
+
+---
+
+[298] WSLTools
+
+Categoría: Linux/Windows.
+
+¿Para qué sirve?
+Herramientas relacionadas con WSL.
+
+---
+
+[300] contexploit
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Herramienta relacionada con exploits.
+
+🔴 Alto cuidado.
+
+---
+
+[302] Enigma
+
+Categoría: criptografía.
+
+¿Para qué sirve?
+Herramienta relacionada con cifrado/criptografía.
+
+---
+
+[304] allinwan
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Colección de herramientas.
+
+---
+
+[305] Evil create framework
+
+Categoría: malware/payload.
+
+¿Para qué sirve?
+Relacionado con creación de componentes maliciosos/payloads.
+
+🔴 Muy alto riesgo.
+
+---
+
+[306] Gabutz
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[309] facebook ID
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Obtención/búsqueda de identificadores de Facebook.
+
+---
+
+[311] hbxss
+
+Categoría: XSS.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas XSS.
+
+---
+
+[313] hue
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[314] router pi
+
+Categoría: red/router.
+
+¿Para qué sirve?
+Herramienta relacionada con routers.
+
+---
+
+[316] hax0r pi
+
+Categoría: seguridad Raspberry Pi.
+
+¿Para qué sirve?
+Herramienta/colección relacionada con Raspberry Pi y seguridad.
+
+---
+
+[317] nethunter LRT
+
+Categoría: Kali NetHunter.
+
+¿Para qué sirve?
+Relacionado con herramientas de seguridad en Android/NetHunter.
+
+---
+
+[318] Aws ElbLog Analyer
+
+Categoría: análisis de logs.
+
+¿Para qué sirve?
+Analiza logs de Elastic Load Balancer de AWS.
+
+🟢 Uso defensivo.
+
+---
+
+[319] docker vernemq
+
+Categoría: Docker/MQTT.
+
+¿Para qué sirve?
+Relacionado con ejecutar VerneMQ mediante Docker.
+
+---
+
+[321] ctftool
+
+Categoría: CTF.
+
+¿Qué significa CTF?
+Capture The Flag.
+
+Son retos diseñados para practicar ciberseguridad.
+
+🟢 Excelente entorno de aprendizaje.
+
+---
+
+[322] corner shop
+
+Categoría: herramienta/utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[323] prex
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[324] jdvd
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[325] security scripts
+
+Categoría: scripts de seguridad.
+
+¿Para qué sirve?
+Colección de scripts.
+
+🟠 Revisar código antes de ejecutar.
+
+---
+
+[328] MITMf
+
+Significa: Man-In-The-Middle Framework.
+
+¿Para qué sirve?
+Framework para ataques/interceptación MITM.
+
+🔴 Alto riesgo.
+
+---
+
+[329] CrackMapExec
+
+Categoría: pentesting Windows/Active Directory.
+
+¿Para qué sirve?
+Automatiza diferentes tareas de evaluación de redes Windows.
+
+🔴 Muy potente; utilizar únicamente en laboratorio o infraestructura autorizada.
+
+---
+
+[330] Death start
+
+Categoría: herramienta ofensiva.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[332] rock3tman
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[333] Honey pi
+
+Categoría: honeypot/Raspberry Pi.
+
+¿Qué es un honeypot?
+Un sistema preparado para atraer y observar actividad sospechosa.
+
+🟢 Puede utilizarse defensivamente.
+
+---
+
+[335] unifi voucher generator
+
+Categoría: redes Wi-Fi.
+
+¿Para qué sirve?
+Genera vouchers para determinados sistemas UniFi.
+
+🟢 Administración de redes.
+
+---
+
+[338] CANToolz
+
+Categoría: CAN bus.
+
+¿Qué es CAN?
+Controller Area Network, utilizado ampliamente en vehículos y sistemas industriales.
+
+¿Para qué sirve?
+Analizar comunicaciones CAN.
+
+🟠 Utilizar sobre vehículos/laboratorios propios.
+
+---
+
+[341] cooker
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[342] ghost updater
+
+Categoría: actualización.
+
+¿Para qué sirve?
+Relacionado con actualización de herramientas.
+
+---
+
+[343] docker wordpress
+
+Categoría: Docker/WordPress.
+
+¿Para qué sirve?
+Preparar WordPress dentro de Docker.
+
+🟢 Muy útil para crear un laboratorio local.
+
+---
+
+[347] pyDeletePdfPages
+
+Categoría: PDF/Python.
+
+¿Para qué sirve?
+Eliminar páginas de archivos PDF mediante Python.
+
+---
+
+[351] Nuyul btcoin
+
+Categoría: Bitcoin.
+
+¿Para qué sirve?
+Herramienta relacionada con criptomonedas.
+
+---
+
+[352] GadoGado
+
+Categoría: colección/utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[354] iesInstall
+
+Categoría: instalación.
+
+¿Para qué sirve?
+Automatiza instalación de herramientas.
+
+---
+
+[355] ffont
+
+Categoría: fuentes.
+
+¿Para qué sirve?
+Personalización de fuentes.
+
+---
+
+[357] kickthemout
+
+Categoría: red.
+
+¿Para qué sirve?
+Herramienta relacionada con expulsión/interrupción de dispositivos de una red local.
+
+🔴 Puede desconectar dispositivos de terceros.
+
+---
+
+[362] uidsploit
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Herramienta relacionada con explotación.
+
+🔴 Alto cuidado.
+
+---
+
+[363] trape
+
+Categoría: OSINT/seguimiento web.
+
+¿Para qué sirve?
+Herramienta relacionada con recopilación de información sobre visitantes mediante técnicas web.
+
+🔴 Puede invadir privacidad.
+
+---
+
+[364] sAINT
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[368] HN installer
+
+Categoría: instalación.
+
+¿Para qué sirve?
+Instalación/configuración de herramientas.
+
+---
+
+[369] spam mail honeypot
+
+Categoría: honeypot.
+
+¿Para qué sirve?
+Puede utilizarse para observar actividad de spam mediante una dirección/entorno controlado.
+
+🟢 Uso defensivo.
+
+---
+
+[373] Surat cinta
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[375] Zilcorili
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[376] Auto Script Kiddies
+
+Categoría: automatización.
+
+¿Para qué sirve?
+Automatiza instalación/ejecución de herramientas de seguridad.
+
+---
+
+[383] notefast
+
+Categoría: notas.
+
+¿Para qué sirve?
+Tomar notas rápidamente desde terminal.
+
+---
+
+[385] brute CMS
+
+Categoría: CMS/credenciales.
+
+¿Para qué sirve?
+Realiza pruebas de fuerza bruta contra determinados CMS.
+
+🔴 Utilizar únicamente en laboratorio.
+
+---
+
+[386] ohmyqr
+
+Categoría: QR.
+
+¿Para qué sirve?
+Generación/análisis de códigos QR.
+
+---
+
+[387] instainsane
+
+Categoría: Instagram/credenciales.
+
+🔴 Relacionado con pruebas de acceso a cuentas.
+
+---
+
+[390] vybot
+
+Categoría: bot.
+
+¿Para qué sirve?
+Automatización mediante bot.
+
+---
+
+[391] talnet commander
+
+Categoría: Telnet.
+
+¿Qué es Telnet?
+Protocolo de acceso remoto antiguo.
+
+⚠️ Telnet no cifra las comunicaciones.
+
+---
+
+[394] admin panel
+
+Categoría: reconocimiento web.
+
+¿Para qué sirve?
+Busca posibles paneles administrativos.
+
+---
+
+[395] Text Game
+
+Categoría: entretenimiento.
+
+¿Para qué sirve?
+Juego basado en texto.
+
+---
+
+[396] Spectre
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[398] InstaRaider
+
+Categoría: Instagram.
+
+¿Para qué sirve?
+Herramienta relacionada con cuentas/automatización de Instagram.
+
+🔴 Revisar cuidadosamente.
+
+---
+
+[400] secure chat
+
+Categoría: comunicación.
+
+¿Para qué sirve?
+Relacionado con chat/comunicación segura.
+
+---
+
+[401] keyseize
+
+Categoría: credenciales/teclas.
+
+¿Para qué sirve?
+Relacionado con captura de información de teclado.
+
+🔴 Muy sensible.
+
+---
+
+[402] JohnDoe Browser
+
+Categoría: navegador.
+
+¿Para qué sirve?
+Navegación web.
+
+---
+
+[404] SigPloit
+
+Categoría: telecomunicaciones/SS7.
+
+¿Qué es SS7?
+Conjunto de protocolos utilizado históricamente en redes de señalización de telecomunicaciones.
+
+🔴 Muy sensible.
+
+---
+
+[405] ICG AutoExploiterBoT
+
+Categoría: explotación automatizada.
+
+🔴 Alto riesgo.
+
+---
+
+[406] CoD4 Hacks
+
+Categoría: modificación/trampas de videojuego.
+
+¿Para qué sirve?
+Relacionado con modificaciones o cheats de Call of Duty 4.
+
+---
+
+[407] T.DEF-09
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[408] Anti-DDOS
+
+Categoría: defensa.
+
+¿Para qué sirve?
+Relacionado con protección frente a ataques DoS/DDoS.
+
+🟢 Uso defensivo.
+
+---
+
+[410] udf Hack
+
+Categoría: explotación.
+
+🔴 Herramienta ofensiva.
+
+---
+
+[412] Hale
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[415] Plutus
+
+Categoría: criptomonedas/seguridad.
+
+¿Para qué sirve?
+Herramienta relacionada con criptografía/cripto según implementación.
+
+---
+
+[416] cc checker
+
+Categoría: tarjetas de pago.
+
+¿Para qué sirve?
+Comprueba información relacionada con tarjetas.
+
+🔴 Extremadamente sensible. No utilizar datos de terceros.
+
+---
+
+[418] spam mantan
+
+Categoría: spam.
+
+🔴 Alto riesgo.
+
+---
+
+[419] Facebook Video Downloader
+
+Categoría: descarga multimedia.
+
+¿Para qué sirve?
+Descarga vídeos disponibles en Facebook.
+
+---
+
+[422] BForce
+
+Categoría: fuerza bruta.
+
+🔴 Pruebas de credenciales.
+
+---
+
+[423] chrome password Hacking
+
+Categoría: credenciales.
+
+¿Para qué sirve?
+Relacionado con extracción/recuperación de contraseñas almacenadas por Chrome.
+
+🔴 Muy sensible.
+
+---
+
+[424] Multiliang fork boms
+
+Categoría: spam.
+
+🔴 Puede generar grandes cantidades de mensajes/datos.
+
+---
+
+[425] Code Breaker
+
+Categoría: cracking.
+
+¿Para qué sirve?
+Herramienta relacionada con recuperación/cracking de códigos o contraseñas.
+
+---
+
+[426] Windows Hack
+
+Categoría: Windows.
+
+¿Para qué sirve?
+Colección de técnicas/herramientas relacionadas con Windows.
+
+🔴 Riesgo dependiente del módulo.
+
+---
+
+[427] Typeracer Hack
+
+Categoría: modificación de juego.
+
+¿Para qué sirve?
+Relacionado con trampas/modificaciones para TypeRacer.
+
+---
+
+[428] RxTool
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[429] Bio Informatics Hack
+
+Categoría: bioinformática.
+
+¿Para qué sirve?
+Herramientas relacionadas con análisis bioinformático.
+
+---
+
+[430] Awasome Docker
+
+Categoría: Docker.
+
+¿Para qué sirve?
+Colección de recursos/herramientas relacionadas con Docker.
+
+---
+
+[431] elixir tips
+
+Categoría: programación.
+
+¿Para qué sirve?
+Material/utilidades relacionadas con Elixir.
+
+---
+
+[436] Anonymous
+
+Categoría: colección.
+
+¿Para qué sirve?
+Colección de herramientas/scripts relacionados con seguridad.
+
+---
+
+[437] Distributed Bitcoin Generator
+
+Categoría: Bitcoin.
+
+¿Para qué sirve?
+Relacionado con generación/minería de Bitcoin.
+
+⚠️ Desconfiar de herramientas que prometan “generar Bitcoin” gratuitamente.
+
+---
+
+[439] ss7MAPer
+
+Categoría: SS7.
+
+¿Para qué sirve?
+Herramienta relacionada con pruebas sobre redes de señalización.
+
+🔴 Alto riesgo.
+
+---
+
+[440] Artimes
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[442] CoD Hacks
+
+Categoría: videojuegos.
+
+¿Para qué sirve?
+Relacionado con modificaciones/trampas de Call of Duty.
+
+---
+
+[443] CIA Hacking Tools
+
+Categoría: colección.
+
+¿Para qué sirve?
+Colección de herramientas históricamente asociadas a técnicas de ciberseguridad.
+
+⚠️ El nombre no significa que pertenezcan realmente a una agencia gubernamental.
+
+---
+
+[444] BW Hacks
+
+Categoría: hacking/seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[447] Debian Tools
+
+Categoría: Linux.
+
+¿Para qué sirve?
+Herramientas relacionadas con Debian.
+
+---
+
+[448] fbht
+
+Categoría: Facebook.
+
+¿Para qué sirve?
+Herramienta antigua relacionada con Facebook.
+
+---
+
+[450] caster
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[451] Article Summarizer
+
+Categoría: procesamiento de texto.
+
+¿Para qué sirve?
+Resume artículos/textos.
+
+🟢 Utilidad.
+
+---
+
+[452] Image To ASCI
+
+Categoría: conversión.
+
+¿Para qué sirve?
+Convierte imágenes en representaciones ASCII.
+
+---
+
+[453] Braille-Translator
+
+Categoría: traducción.
+
+¿Para qué sirve?
+Convierte texto a Braille o entre representaciones relacionadas.
+
+---
+
+[455] eternalseek
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta relacionada con vulnerabilidades/explotación.
+
+---
+
+[457] facebash
+
+Categoría: Facebook.
+
+¿Para qué sirve?
+Herramienta relacionada con automatización/seguridad de Facebook.
+
+---
+
+[458] getwin
+
+Categoría: Windows.
+
+¿Para qué sirve?
+Herramienta relacionada con Windows.
+
+---
+
+[460] flask
+
+Categoría: programación web.
+
+¿Qué es Flask?
+Framework web de Python.
+
+🟢 Desarrollo legítimo.
+
+---
+
+[462] TensorBoxPy3
+
+Categoría: Python/machine learning.
+
+¿Para qué sirve?
+Herramienta relacionada con TensorFlow/visión por computadora según implementación.
+
+---
+
+[463] labs
+
+Categoría: laboratorio.
+
+¿Para qué sirve?
+Herramientas/materiales de laboratorio.
+
+---
+
+[464] coinbase Python
+
+Categoría: Python/criptomonedas.
+
+¿Para qué sirve?
+Relacionado con interacción mediante Python con Coinbase.
+
+---
+
+[465] gdrive appdata
+
+Categoría: Google Drive.
+
+¿Para qué sirve?
+Relacionado con datos/aplicaciones de Google Drive.
+
+⚠️ Utilizar solamente con cuentas propias/autorizadas.
+
+---
+
+[466] baredroid
+
+Categoría: Android.
+
+¿Para qué sirve?
+Herramienta relacionada con Android.
+
+---
+
+[468] aamo
+
+Categoría: Android/seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[471] ambassador
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[475] meta Game
+
+Categoría: juego.
+
+¿Para qué sirve?
+Herramienta relacionada con juegos.
+
+---
+
+[476] python web scrap bot
+
+Categoría: scraping.
+
+¿Para qué sirve?
+Automatización de recopilación de información web mediante Python.
+
+---
+
+[478] Terminal table
+
+Categoría: terminal.
+
+¿Para qué sirve?
+Presenta información en tablas dentro de la terminal.
+
+---
+
+[479] uar tools
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Colección de herramientas.
+
+---
+
+[483] call prank
+
+Categoría: llamadas.
+
+¿Para qué sirve?
+Relacionado con automatización/bromas telefónicas.
+
+🔴 No utilizar para acosar o molestar terceros.
+
+---
+
+[484] sayang213
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[485] loli anjing
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[486] belajar321
+
+Categoría: aprendizaje.
+
+¿Para qué sirve?
+Material/herramienta educativa.
+
+---
+
+[489] baper
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[492] My Exploits
+
+Categoría: exploits.
+
+¿Para qué sirve?
+Colección de exploits.
+
+🔴 Utilizar únicamente en laboratorio.
+
+---
+
+[495] Death Start
+
+Categoría: herramienta ofensiva.
+
+🔴 Revisar el código antes de ejecutar.
+
+---
+
+[498] maltracer
+
+Categoría: análisis de malware.
+
+¿Para qué sirve?
+Relacionado con rastreo/análisis de actividad maliciosa.
+
+🟠 Trabajar preferentemente en máquina virtual/laboratorio aislado.
+
+---
+
+[500] TOKET
+
+Categoría: utilidad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[501] hitungan (for tugas sekolah)
+
+Categoría: matemáticas.
+
+¿Para qué sirve?
+Utilidad para cálculos/tareas escolares.
+
+---
+
+[502] Video Downloader
+
+Categoría: multimedia.
+
+¿Para qué sirve?
+Descarga vídeos de fuentes compatibles.
+
+---
+
+[506] Auto blood hound
+
+Categoría: Active Directory.
+
+¿Qué es BloodHound?
+Herramienta utilizada para visualizar relaciones y posibles rutas de privilegios dentro de entornos Active Directory.
+
+🟠 Muy útil en laboratorios Windows/AD.
+
+---
+
+[512] auto respon
+
+Categoría: automatización.
+
+¿Para qué sirve?
+Responde automáticamente a determinados mensajes/eventos.
+
+---
+
+[515] best channel
+
+Categoría: Wi-Fi.
+
+¿Para qué sirve?
+Relacionado con análisis/selección de canales inalámbricos.
+
+🟢 Puede utilizarse para optimización Wi-Fi.
+
+---
+
+[518] get proxy
+
+Categoría: proxy.
+
+¿Para qué sirve?
+Obtiene/busca proxies.
+
+---
+
+[525] M-dork
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Herramienta relacionada con Google Dork/búsqueda avanzada.
+
+---
+
+[526] AOXdeface
+
+Categoría: defacement.
+
+¿Qué es defacement?
+Alterar un sitio web sin autorización.
+
+🔴 Actividad ofensiva.
+
+---
+
+[527] Katak
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[528] Komodo
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[531] nps_payload
+
+Categoría: payload.
+
+¿Para qué sirve?
+Relacionado con generación/configuración de payloads.
+
+🔴 Alto riesgo.
+
+---
+
+[533] Optiva-Framework
+
+Categoría: framework.
+
+¿Para qué sirve?
+Framework relacionado con herramientas de seguridad.
+
+---
+
+[534] Dzjecter
+
+Categoría: inyección/explotación.
+
+🔴 Revisar cuidadosamente antes de ejecutar.
+
+---
+
+[535] Devploit
+
+Categoría: reconocimiento.
+
+¿Para qué sirve?
+Colección de funciones de reconocimiento.
+
+---
+
+[536] Hercules
+
+Categoría: seguridad.
+
+¿Para qué sirve?
+Herramienta incluida en DarkFly.
+
+---
+
+[537] exploit3r
+
+Categoría: explotación.
+
+¿Para qué sirve?
+Herramienta relacionada con exploits.
+
+🔴 Alto cuidado.
+
+---
+
+[538] Termux-Login-v1.2
+
+Categoría: Termux.
+
+¿Para qué sirve?
+Relacionado con sistemas de login dentro de Termux.
+
+---
+
+[539] LazyFiglet
+
+Categoría: terminal.
+
+¿Qué es Figlet?
+Programa que convierte texto en grandes caracteres ASCII.
+
+🟢 Personalización.
+
+---
+
+[541] EmailHarvester
+
+Categoría: OSINT.
+
+¿Para qué sirve?
+Recopila información pública relacionada con correos/dominios.
+
+---
+
+20 — HERRAMIENTAS QUE REQUIEREN ESPECIAL CUIDADO
+
+Dentro de DarkFly conviene reconocer inmediatamente estas categorías:
+
+🔴 RAT
+
+Programas de acceso remoto malicioso.
+
+🔴 Stealer
+
+Robo de información.
+
+🔴 Backdoor
+
+Puerta trasera.
+
+🔴 Botnet
+
+Red de dispositivos comprometidos.
+
+🔴 Ransomware
+
+Cifrado/secuestro de información.
+
+🔴 Phishing
+
+Engaño para obtener información.
+
+🔴 Cookie Stealer
+
+Robo de sesiones.
+
+🔴 Credential Brute Force
+
+Intentos masivos de credenciales.
+
+🔴 DDoS
+
+Saturación de servicios.
+
+🔴 Defacement
+
+Alteración no autorizada de sitios.
+
+🔴 Payload
+
+Código destinado a ejecutarse como parte de una explotación.
+
+🔴 Exploit
+
+Técnica/código que aprovecha una vulnerabilidad.
+
+🟠 Pentesting
+
+No significa malware, pero puede afectar sistemas si se ejecuta sin autorización.
+
+🟢 OSINT
+
+Recopilación de información pública.
+
+🟢 Análisis
+
+Estudio de sistemas, archivos, tráfico o aplicaciones.
+
+🟢 Administración
+
+Configuración y mantenimiento de sistemas propios.
+
+---
+
+21 — MAPA RÁPIDO DE DARKFLY
+
+Quiero investigar información pública
+
+→ OSINT
+→ theHarvester
+→ recon-ng
+→ Sublist3r
+→ UserRecon
+→ Photon
+→ ReconDog
+
+Quiero analizar una web
+
+→ Nikto
+→ Dirsearch
+→ WPScan
+→ WAScan
+→ W3AF
+→ Joomscan
+→ CMSmap
+
+Quiero estudiar SQL Injection
+
+→ sqlmap
+→ viSQL
+→ SQLiv
+→ SQLmate
+→ sqlscan
+→ sqlimaker
+
+Quiero estudiar XSS
+
+→ XSStrike
+→ BruteXSS
+→ HBXSS
+
+Quiero estudiar redes
+
+→ Nmap
+→ Tcpdump
+→ Port Witness
+→ CyberScan
+→ ARP tools
+
+Quiero estudiar Wi-Fi
+
+→ Wifite
+→ Airgeddon
+→ Reaver
+→ WiFi-Pumpkin
+→ Linset
+
+Quiero estudiar Android
+
+→ AndroBugs
+→ AndroGuard
+→ dumpDex
+→ IDA Python
+→ Firmware Analysis Toolkit
+
+Quiero estudiar hashes
+
+→ HashBuster
+→ md5 crack
+→ Hashzer
+→ 1337Hash
+→ FHX Hash Killer
+
+Quiero estudiar autenticación
+
+→ Hydra
+→ Patator
+→ Brutespray
+→ Credmap
+
+Quiero estudiar malware
+
+→ A-Rat
+→ TheFatRat
+→ Mirai
+→ Zeus
+→ RATs
+→ Stealers
+→ Ransomware
+
+Quiero estudiar privacidad
+
+→ Tor
+→ proxy tools
+→ ngrok
+
+Quiero estudiar Linux/Termux
+
+→ Termux API
+→ Vim
+→ Nano
+→ Bash
+→ Tmux
+→ Ubuntu
+→ Fedora
+→ Arch
+→ Alpine
+
+---
+
+VOLUMEN 2
+
+REDES
+
+---
+
+ÍNDICE
+
+01 — Qué es una red
+
+02 — IP
+
+03 — MAC
+
+04 — IPv4
+
+05 — IPv6
+
+06 — Subredes
+
+07 — Máscara de red
+
+08 — Gateway
+
+09 — ARP
+
+10 — DHCP
+
+11 — DNS
+
+12 — TCP
+
+13 — UDP
+
+14 — ICMP
+
+15 — Puertos
+
+16 — Sockets
+
+17 — HTTP
+
+18 — HTTPS
+
+19 — TLS
+
+20 — FTP
+
+21 — SSH
+
+22 — Telnet
+
+23 — SMTP / correo
+
+24 — NAT
+
+25 — Firewall
+
+26 — Proxy
+
+27 — VPN
+
+28 — Tor
+
+29 — Wi-Fi
+
+30 — WPA / WPA2 / WPA3
+
+31 — WPS
+
+32 — SSID
+
+33 — BSSID
+
+34 — Monitor Mode
+
+35 — Packet Capture
+
+36 — Sniffing
+
+37 — MITM
+
+38 — ARP Spoofing
+
+39 — DNS
+
+40 — Routing
+
+41 — VLAN
+
+42 — LAN / WAN
+
+43 — Modelo OSI
+
+44 — TCP/IP
+
+45 — Herramientas de red de DarkFly
+
+46 — Laboratorios de redes
+
+47 — Diccionario A-Z de redes
+
+---
+
+01 — QUÉ ES UNA RED
+
+Una red es un conjunto de dispositivos capaces de comunicarse entre sí.
+
+Analogía:
+
+Una ciudad tiene:
+
+- casas;
+- calles;
+- direcciones;
+- vehículos;
+- señales;
+- edificios.
+
+Una red tiene:
+
+- dispositivos;
+- conexiones;
+- direcciones IP;
+- protocolos;
+- paquetes;
+- servicios.
+
+---
+
+02 — IP
+
+La IP identifica un dispositivo/interfaz dentro de una red.
+
+Ejemplo:
+
+"192.168.1.20"
+
+Analogía:
+
+IP = dirección de una casa.
+
+---
+
+03 — MAC
+
+Significa: Media Access Control.
+
+Es una dirección asociada a una interfaz de red.
+
+Analogía:
+
+IP = dirección que puede cambiar dependiendo de la red.
+
+MAC = identificación asociada a la interfaz de red.
+
+---
+
+04 — IPv4
+
+Sistema de direccionamiento basado en direcciones de 32 bits.
+
+Ejemplo:
+
+"192.168.1.1"
+
+---
+
+05 — IPv6
+
+Sistema de direccionamiento basado en direcciones de 128 bits.
+
+Ejemplo conceptual:
+
+"2001:db8::1"
+
+IPv6 proporciona un espacio de direcciones muchísimo mayor que IPv4.
+
+---
+
+06 — SUBRED
+
+Una subred es una división lógica de una red.
+
+Analogía:
+
+Una ciudad puede dividirse en colonias.
+
+Una red puede dividirse en subredes.
+
+---
+
+07 — MÁSCARA DE RED
+
+Indica qué parte de una dirección corresponde a la red y qué parte identifica al host dentro de ella.
+
+Ejemplo:
+
+"255.255.255.0"
+
+---
+
+08 — GATEWAY
+
+Significa: puerta de enlace.
+
+Es el dispositivo que permite que un equipo se comunique con otras redes.
+
+Analogía:
+
+Tu casa está en una colonia.
+
+El gateway sería como la salida de la colonia hacia otras ciudades.
+
+---
+
+09 — ARP
+
+Significa: Address Resolution Protocol.
+
+Permite relacionar direcciones IP con direcciones MAC dentro de una red local.
+
+Analogía:
+
+“Sé el número de casa, pero necesito saber qué dispositivo físico corresponde a esa dirección.”
+
+---
+
+10 — DHCP
+
+Significa: Dynamic Host Configuration Protocol.
+
+Permite asignar automáticamente configuraciones de red a dispositivos.
+
+Puede proporcionar:
+
+- IP;
+- máscara;
+- gateway;
+- DNS.
+
+Analogía:
+
+Llegas a un hotel y recepción te asigna automáticamente el número de habitación y otros datos necesarios.
+
+---
+
+11 — DNS
+
+Significa: Domain Name System.
+
+Convierte nombres de dominio en información necesaria para localizar servicios, habitualmente direcciones IP.
+
+Analogía:
+
+Tú recuerdas:
+
+"google.com"
+
+DNS ayuda a traducir ese nombre a la información de red correspondiente.
+
+---
+
+12 — TCP
+
+Significa: Transmission Control Protocol.
+
+Protocolo orientado a conexiones y diseñado para proporcionar entrega fiable y ordenada de datos.
+
+Analogía:
+
+Enviar una caja certificada y recibir confirmación de que llegó.
+
+---
+
+13 — UDP
+
+Significa: User Datagram Protocol.
+
+Protocolo más sencillo que TCP y sin las mismas garantías de entrega/orden.
+
+Analogía:
+
+Lanzar muchas cartas al buzón sin recibir confirmación individual de cada una.
+
+---
+
+14 — ICMP
+
+Significa: Internet Control Message Protocol.
+
+Se utiliza para mensajes de control y diagnóstico de redes.
+
+Relacionado con:
+
+"ping"
+
+---
+
+15 — PUERTO
+
+Un puerto identifica un punto lógico asociado a un servicio.
+
+Analogía:
+
+IP = edificio.
+
+Puerto = puerta.
+
+Servicio = negocio que está detrás de esa puerta.
+
+---
+
+16 — SOCKET
+
+Un socket es un punto de comunicación utilizado por programas para comunicarse mediante una red.
+
+Analogía:
+
+IP + puerto = dirección concreta donde un programa puede comunicarse.
+
+---
+
+17 — HTTP
+
+Significa: HyperText Transfer Protocol.
+
+Protocolo utilizado ampliamente para comunicación web.
+
+---
+
+18 — HTTPS
+
+HTTP protegido mediante TLS.
+
+Analogía:
+
+HTTP = conversación en una habitación abierta.
+
+HTTPS = conversación dentro de una habitación protegida/cifrada.
+
+---
+
+19 — TLS
+
+Significa: Transport Layer Security.
+
+Proporciona mecanismos criptográficos para proteger comunicaciones.
+
+---
+
+20 — FTP
+
+Significa: File Transfer Protocol.
+
+Protocolo utilizado para transferencia de archivos.
+
+---
+
+21 — SSH
+
+Significa: Secure Shell.
+
+Permite administrar sistemas remotamente mediante una conexión protegida.
+
+Analogía:
+
+Entrar a una computadora remota mediante una terminal segura.
+
+---
+
+22 — TELNET
+
+Protocolo antiguo para acceso remoto.
+
+⚠️ No proporciona la misma protección criptográfica que SSH.
+
+---
+
+23 — SMTP
+
+Significa: Simple Mail Transfer Protocol.
+
+Protocolo utilizado para el envío de correo electrónico.
+
+---
+
+24 — NAT
+
+Significa: Network Address Translation.
+
+Permite traducir determinadas direcciones entre redes.
+
+Analogía:
+
+Una empresa tiene una sola dirección pública y dentro tiene muchas oficinas con direcciones internas.
+
+---
+
+25 — FIREWALL
+
+Sistema que controla tráfico de red según reglas.
+
+Analogía:
+
+Un guardia decide quién puede entrar, salir o pasar por determinadas puertas.
+
+Herramienta relacionada en DarkFly:
+
+"iptables"
+
+---
+
+26 — PROXY
+
+Intermediario entre cliente y servidor.
+
+"Cliente → Proxy → Servidor"
+
+---
+
+27 — VPN
+
+Crea una conexión mediante un servidor VPN y puede proteger el tráfico entre el dispositivo y ese servidor.
+
+---
+
+28 — TOR
+
+Sistema de encaminamiento que utiliza múltiples nodos para proporcionar mayor privacidad.
+
+---
+
+29 — WI-FI
+
+Tecnología de comunicación inalámbrica mediante radio.
+
+---
+
+30 — WPA / WPA2 / WPA3
+
+Familias de mecanismos de seguridad utilizados para proteger redes Wi-Fi.
+
+---
+
+31 — WPS
+
+Significa: Wi-Fi Protected Setup.
+
+Mecanismo creado para facilitar la incorporación de dispositivos a determinadas redes Wi-Fi.
+
+---
+
+32 — SSID
+
+Significa: Service Set Identifier.
+
+Es el nombre que normalmente vemos como nombre de una red Wi-Fi.
+
+---
+
+33 — BSSID
+
+Identificador asociado a un punto de acceso/interfaz inalámbrica concreta.
+
+Analogía:
+
+SSID = nombre del edificio.
+
+BSSID = identificación concreta de una de sus entradas/puntos de acceso.
+
+---
+
+34 — MONITOR MODE
+
+Modo de una interfaz Wi-Fi que permite observar determinados frames inalámbricos sin limitarse a las comunicaciones dirigidas exclusivamente al propio dispositivo.
+
+Relacionado con: Wifite, Airgeddon, herramientas de auditoría Wi-Fi.
+
+---
+
+35 — PACKET CAPTURE
+
+Significa: captura de paquetes.
+
+Consiste en observar y almacenar tráfico de red para analizarlo.
+
+Herramienta de DarkFly:
+
+"Tcpdump"
+
+---
+
+36 — SNIFFING
+
+Significa: escucha/captura de tráfico.
+
+Consiste en observar comunicaciones que pasan por una interfaz o punto de red donde tienes capacidad legítima de captura.
+
+---
+
+37 — MITM
+
+Man-in-the-Middle.
+
+Un tercero queda entre dos extremos de una comunicación.
+
+"A ↔ atacante ↔ B"
+
+---
+
+38 — ARP SPOOFING
+
+Técnica mediante la cual se envían respuestas ARP manipuladas para intentar alterar la asociación IP/MAC dentro de una red local.
+
+🔴 Puede permitir interceptación de tráfico.
+
+Relacionado con: Ettercap, Zarp, mang ARP.
+
+---
+
+39 — DNS
+
+El DNS permite resolver nombres y descubrir información relacionada con dominios.
+
+Conceptos relacionados:
+
+- A;
+- AAAA;
+- MX;
+- NS;
+- CNAME;
+- TXT.
+
+---
+
+40 — ROUTING
+
+Significa: enrutamiento.
+
+Es el proceso mediante el cual los dispositivos de red determinan por dónde enviar los paquetes para llegar a otras redes.
+
+Analogía:
+
+GPS decide qué carretera utilizar para llegar a otra ciudad.
+
+---
+
+41 — VLAN
+
+Significa: Virtual Local Area Network.
+
+Permite dividir lógicamente una infraestructura de red física.
+
+Analogía:
+
+Un mismo edificio puede tener departamentos separados aunque compartan la misma estructura física.
+
+---
+
+42 — LAN
+
+Significa: Local Area Network.
+
+Red local.
+
+Ejemplo:
+
+La red de una casa.
+
+---
+
+43 — WAN
+
+Significa: Wide Area Network.
+
+Red que conecta redes a mayor escala.
+
+DARKFLY
+
+Manual de referencia y clasificación
+
+Volumen 1 — Herramientas, propósito y nivel de riesgo
+
+«Nota de lectura: DarkFly es un menú que agrupa herramientas de terceros. Algunas son legítimas para laboratorio, auditoría y aprendizaje; otras están diseñadas para abuso, spam, robo de credenciales, malware o denegación de servicio. Aquí se describe qué es cada herramienta y para qué sirve, sin convertir el manual en una receta de ataque.»
+
+---
+
+00 — Cómo leer este manual
+
+Cada herramienta se presenta así:
+
+NOMBRE
+
+Qué significa o qué hace.
+
+Sirve para: finalidad principal.
+
+Categoría: reconocimiento / auditoría web / credenciales / redes / malware / utilidad / entorno, etc.
+
+Cuidado: nivel y motivo cuando corresponda.
+
+Escala de cuidado
+
+🟢 Bajo: utilidad, aprendizaje o administración normal.
+
+🟡 Medio: puede utilizarse para auditoría, pero también contra sistemas ajenos.
+
+🟠 Alto: herramienta de explotación, fuerza bruta, interceptación o acceso no autorizado.
+
+🔴 Crítico: malware, robo de credenciales, phishing, DDoS, botnets o herramientas cuyo uso contra terceros puede causar daño directo.
+
+---
+
+01 — FUNDAMENTOS
+
+¿Qué es DarkFly?
+
+DarkFly no es una sola herramienta de hacking.
+
+Es un menú/instalador que reúne muchas herramientas diferentes, principalmente scripts y proyectos relacionados con seguridad informática, reconocimiento, auditoría web, redes, automatización y también herramientas ofensivas.
+
+Por eso dos opciones consecutivas pueden no tener absolutamente nada que ver.
+
+Por ejemplo:
+
+Nmap
+
+Es un escáner de redes.
+
+Hydra
+
+Es una herramienta de pruebas de autenticación mediante múltiples intentos.
+
+Termux:API
+
+Es una interfaz para utilizar determinadas funciones de Android desde Termux.
+
+Mirai
+
+Es código relacionado con una botnet.
+
+El hecho de que todas aparezcan dentro de DarkFly no significa que tengan el mismo propósito ni el mismo nivel de riesgo.
+
+---
+
+02 — WEB / RECONOCIMIENTO / AUDITORÍA
+
+Esta sección reúne herramientas cuyo objetivo principal es obtener información sobre sitios, dominios, tecnologías, rutas, subdominios o configuraciones.
+
+---
+
+01 — SQLmap
+
+Herramienta para detectar y explotar determinadas vulnerabilidades de inyección SQL.
+
+Sirve para: comprobar si una aplicación web maneja de forma insegura las consultas a bases de datos.
+
+Categoría: auditoría web / SQL injection.
+
+Cuidado: 🟠 Alto.
+
+En un laboratorio puede servir para aprender seguridad de bases de datos. Contra una web ajena puede convertirse en acceso no autorizado.
+
+---
+
+02 — RED_HAWK
+
+Framework de reconocimiento y análisis web.
+
+Sirve para: recopilar información sobre un objetivo web y realizar distintas comprobaciones automatizadas.
+
+Categoría: reconocimiento web.
+
+Cuidado: 🟡 Medio.
+
+---
+
+03 — D-TECT
+
+Framework de reconocimiento web.
+
+Sirve para: realizar diferentes comprobaciones sobre sitios web, servidores y posibles configuraciones vulnerables.
+
+Categoría: web reconnaissance / pentesting.
+
+Cuidado: 🟡 Medio.
+
+---
+
+04 — LITESPAM
+
+Herramienta relacionada con automatización de spam.
+
+Sirve para: enviar contenido repetitivo de forma automatizada.
+
+Categoría: spam.
+
+Cuidado: 🔴 Crítico.
+
+El problema no es solamente técnico: puede utilizarse para inundar servicios o molestar a terceros.
+
+---
+
+05 — Hakku
+
+Framework que reúne distintas herramientas de seguridad informática.
+
+Sirve para: reconocimiento, pruebas y utilización de herramientas de pentesting.
+
+Categoría: framework de seguridad.
+
+Cuidado: 🟡/🟠.
+
+---
+
+06 — viSQL
+
+Herramienta relacionada con pruebas de SQL injection.
+
+Sirve para: analizar determinados parámetros web en busca de vulnerabilidades SQL.
+
+Categoría: auditoría web.
+
+Cuidado: 🟠 Alto.
+
+---
+
+07 — atscan
+
+Herramienta de reconocimiento y automatización de búsquedas relacionadas con sitios web.
+
+Sirve para: recopilar información y localizar determinados patrones o recursos web.
+
+Categoría: reconocimiento / OSINT técnico.
+
+Cuidado: 🟡 Medio.
+
+---
+
+08 — hunner
+
+Herramienta asociada con pruebas y explotación de determinados problemas de aplicaciones web.
+
+Sirve para: automatizar comprobaciones de seguridad web.
+
+Categoría: pentesting web.
+
+Cuidado: 🟠 Alto.
+
+---
+
+09 — weeman
+
+Herramienta antigua asociada con ataques de tipo phishing y captura de información mediante páginas falsas.
+
+Sirve para: crear escenarios de ingeniería social.
+
+Categoría: phishing.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+10 — HashBuster
+
+Herramienta para trabajar con hashes.
+
+Sirve para: intentar identificar el texto original correspondiente a determinados hashes mediante bases de datos y técnicas de búsqueda.
+
+Categoría: análisis de hashes.
+
+Cuidado: 🟠 Alto.
+
+---
+
+11 — websploit
+
+Framework de explotación y auditoría.
+
+Sirve para: realizar diferentes pruebas contra aplicaciones y redes.
+
+Categoría: pentesting.
+
+Cuidado: 🟠 Alto.
+
+---
+
+12 — HatClound
+
+Herramienta/script incluido en colecciones antiguas de seguridad.
+
+Sirve para: automatizar determinadas tareas de reconocimiento y seguridad.
+
+Categoría: utilidad de seguridad.
+
+Cuidado: 🟡/🟠.
+
+---
+
+13 — brutal
+
+Herramienta relacionada con pruebas automatizadas de autenticación.
+
+Sirve para: realizar intentos automatizados contra determinados servicios.
+
+Categoría: brute force / auditoría.
+
+Cuidado: 🔴 Crítico cuando se utiliza contra cuentas ajenas.
+
+---
+
+14 — Metasploit
+
+Uno de los frameworks de pentesting más conocidos.
+
+Sirve para: desarrollar, probar y ejecutar exploits en entornos autorizados.
+
+Categoría: explotación / pentesting.
+
+Cuidado: 🟠 Alto.
+
+Metasploit también tiene un uso legítimo enorme: laboratorios, CTF, análisis de vulnerabilidades y pruebas de seguridad.
+
+---
+
+03 — DENEGACIÓN DE SERVICIO / ABUSO DE RECURSOS
+
+Aquí empieza una de las partes que más cuidado requiere.
+
+¿Qué es un ataque DoS?
+
+DoS
+
+Significa Denial of Service, o "denegación de servicio".
+
+La idea general es provocar que un servicio deje de responder correctamente.
+
+¿Qué es DDoS?
+
+DDoS
+
+Significa Distributed Denial of Service.
+
+La diferencia principal es que el tráfico malicioso procede de múltiples fuentes.
+
+Una analogía:
+
+DoS: una persona bloqueando una puerta.
+
+DDoS: miles de personas intentando entrar por la misma puerta al mismo tiempo.
+
+---
+
+15 — xerxesDDoS
+
+Script asociado con ataques de denegación de servicio.
+
+Sirve para: generar grandes cantidades de solicitudes/conexiones contra un objetivo.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+16 — hammerDDoS
+
+Herramienta/script orientado a generación automatizada de tráfico.
+
+Sirve para: realizar pruebas de estrés o ataques de denegación de servicio.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+17 — hulkDDoS
+
+Herramienta conocida por generar solicitudes HTTP repetitivas.
+
+Sirve para: pruebas de carga y, si se utiliza contra terceros, provocar indisponibilidad.
+
+Categoría: HTTP DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+18 — iLuckyDDoS
+
+Script de la categoría de herramientas DoS.
+
+Sirve para: generar tráfico automatizado contra un objetivo.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+19 — pentmenuDDoS
+
+Conjunto de funciones para pruebas de red que puede incluir mecanismos de generación de tráfico.
+
+Sirve para: pruebas de red y estrés en entornos controlados.
+
+Categoría: network testing.
+
+Cuidado: 🔴 cuando se utiliza para saturar sistemas ajenos.
+
+---
+
+20 — torshamer
+
+Herramienta asociada con generación de tráfico mediante Tor.
+
+Sirve para: realizar determinadas pruebas de estrés/tráfico.
+
+Categoría: DoS / Tor.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+21 — GoldenEye
+
+Herramienta de pruebas de carga HTTP.
+
+Sirve para: generar solicitudes HTTP repetidas para comprobar cómo responde un servidor bajo carga.
+
+Categoría: HTTP stress testing.
+
+Cuidado: 🔴 si se emplea contra infraestructura sin autorización.
+
+---
+
+04 — SISTEMAS OPERATIVOS Y ENTORNOS
+
+---
+
+22 — katoolin
+
+Herramienta relacionada con la instalación de herramientas de Kali Linux en sistemas basados en Debian/Ubuntu.
+
+Sirve para: facilitar la instalación de herramientas de seguridad.
+
+Categoría: administración / pentesting.
+
+Cuidado: 🟢/🟡.
+
+Es especialmente importante comprobar compatibilidad, porque proyectos antiguos de este tipo pueden estar obsoletos.
+
+---
+
+23 — WPseku
+
+Herramienta relacionada con auditoría de WordPress.
+
+Sirve para: comprobar determinados problemas de seguridad en instalaciones WordPress.
+
+Categoría: WordPress security.
+
+Cuidado: 🟠.
+
+---
+
+24 — inurlbr
+
+Herramienta de búsqueda/reconocimiento basada en patrones de URLs.
+
+Sirve para: localizar determinados recursos web mediante búsquedas automatizadas.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟡.
+
+---
+
+25 — Cl0neMast3r
+
+Herramienta relacionada con la búsqueda y clonación de repositorios/proyectos.
+
+Sirve para: automatizar búsquedas y operaciones relacionadas con GitHub u otros repositorios.
+
+Categoría: OSINT / desarrollo.
+
+Cuidado: 🟢/🟡.
+
+---
+
+26 — Pybelt
+
+Colección/script relacionado con seguridad informática.
+
+Sirve para: automatizar determinadas tareas de pentesting.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+27 — wifite
+
+Herramienta para auditoría automatizada de redes Wi-Fi.
+
+Sirve para: detectar y realizar pruebas sobre redes inalámbricas compatibles.
+
+Categoría: Wi-Fi pentesting.
+
+Cuidado: 🟠 Alto.
+
+En una red propia o laboratorio: aprendizaje y auditoría.
+
+En la red de otra persona: puede convertirse en acceso no autorizado.
+
+---
+
+28 — ReconDog
+
+Framework de reconocimiento.
+
+Sirve para: recopilar información sobre dominios, hosts y otros elementos relacionados con un objetivo.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟡.
+
+---
+
+29 — MBF facebook
+
+Herramienta antigua asociada con intentos automatizados de acceso a cuentas de Facebook.
+
+Sirve para: realizar ataques de autenticación.
+
+Categoría: credential attack.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+30 — IPgeolocation
+
+Herramienta para obtener información geográfica aproximada relacionada con una dirección IP.
+
+Sirve para: consultar país, región, proveedor y otros datos disponibles públicamente.
+
+Categoría: OSINT.
+
+Cuidado: 🟢/🟡.
+
+Importante
+
+Una IP no equivale automáticamente a una dirección física exacta.
+
+Normalmente puede proporcionar una ubicación aproximada o asociada al proveedor de Internet.
+
+---
+
+31 — termux sudo
+
+Script/utilidad que intenta proporcionar una experiencia similar a "sudo" dentro de Termux.
+
+Sirve para: ejecutar determinadas operaciones con privilegios cuando el entorno lo permite.
+
+Categoría: administración.
+
+Cuidado: 🟡.
+
+En Android, tener Termux no significa automáticamente tener acceso root.
+
+---
+
+32 — instahack
+
+Nombre utilizado por scripts orientados a atacar cuentas de Instagram.
+
+Sirve para: automatizar intentos de acceso o ataques de credenciales.
+
+Categoría: credential attack.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+33 — TermuxUbuntu
+
+Permite preparar un entorno Ubuntu dentro de Termux mediante técnicas de contenedorización/proot/chroot según el proyecto.
+
+Sirve para: utilizar herramientas y comandos de Ubuntu desde Android.
+
+Categoría: Linux / entorno.
+
+Cuidado: 🟢.
+
+---
+
+34 — Nmap
+
+Una de las herramientas fundamentales de administración y seguridad de redes.
+
+Sirve para: descubrir hosts, puertos y servicios y realizar reconocimiento de red.
+
+Categoría: network reconnaissance.
+
+Cuidado: 🟡.
+
+Analogía
+
+Nmap es como tocar las puertas de un edificio para saber:
+
+- cuáles existen;
+- cuáles están abiertas;
+- qué tipo de servicio hay detrás.
+
+La herramienta no significa automáticamente "hackear".
+
+---
+
+35 — A-Rat
+
+Herramienta asociada con un Remote Access Trojan.
+
+Sirve para: proporcionar control remoto de un sistema infectado.
+
+Categoría: RAT / malware.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+36 — Santet online
+
+Script/herramienta de una colección de seguridad ofensiva.
+
+Sirve para: automatizar determinadas tareas relacionadas con reconocimiento o explotación.
+
+Categoría: security tool.
+
+Cuidado: 🟠.
+
+---
+
+37 — LiteDDoS
+
+Herramienta asociada con generación de tráfico para DoS.
+
+Sirve para: pruebas de estrés o saturación.
+
+Categoría: DoS.
+
+Cuidado: 🔴.
+
+---
+
+38 — Google Dork
+
+No es realmente un programa de hacking.
+
+Google Dorking
+
+Es utilizar operadores avanzados de búsqueda para encontrar información que ya está indexada públicamente.
+
+Sirve para: OSINT y reconocimiento.
+
+Categoría: búsqueda avanzada.
+
+Cuidado: 🟡.
+
+Ejemplo conceptual
+
+Buscar determinados tipos de archivos o páginas que un administrador dejó accidentalmente indexados.
+
+El problema no es Google: el problema aparece cuando la información encontrada se utiliza para atacar.
+
+---
+
+39 — admin finder
+
+Herramienta para buscar posibles rutas de administración de sitios web.
+
+Sirve para: identificar paneles administrativos expuestos.
+
+Categoría: web reconnaissance.
+
+Cuidado: 🟠.
+
+---
+
+40 — Gmail brute
+
+Herramienta asociada con ataques de fuerza bruta contra cuentas Gmail.
+
+Sirve para: probar grandes cantidades de credenciales contra una cuenta/servicio.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+41 — CMSmap
+
+Herramienta de auditoría de sistemas CMS.
+
+Sirve para: identificar versiones, configuraciones y posibles vulnerabilidades en CMS.
+
+Categoría: web security.
+
+Cuidado: 🟠.
+
+---
+
+42 — instabot
+
+Automatización relacionada con Instagram.
+
+Sirve para: automatizar determinadas acciones de una cuenta.
+
+Categoría: bot / automation.
+
+Cuidado: 🟡/🟠.
+
+---
+
+43 — TheFatRat
+
+Framework conocido por generar payloads y facilitar determinadas operaciones relacionadas con malware/RAT.
+
+Sirve para: crear cargas maliciosas y realizar pruebas de seguridad en laboratorios.
+
+Categoría: malware framework / payload generation.
+
+Cuidado: 🔴.
+
+¿Qué es un payload?
+
+Payload
+
+Es la parte de un exploit o ataque que realiza la acción que el atacante quiere conseguir después de aprovechar una vulnerabilidad.
+
+Analogía:
+
+Exploit = abre la puerta.
+
+Payload = lo que haces después de entrar.
+
+---
+
+44 — webdav
+
+Relacionado con WebDAV, un protocolo que permite administrar archivos remotamente mediante HTTP.
+
+Sirve para: trabajar con archivos en servidores compatibles con WebDAV.
+
+Categoría: administración web / protocolo.
+
+Cuidado: 🟡.
+
+---
+
+45 — NETattack
+
+Colección/script orientado a pruebas de red.
+
+Sirve para: automatizar diferentes operaciones relacionadas con redes.
+
+Categoría: network security.
+
+Cuidado: 🟠.
+
+---
+
+46 — NETattack2
+
+Otra variante de NETattack.
+
+Sirve para: automatizar pruebas relacionadas con redes.
+
+Categoría: network security.
+
+Cuidado: 🟠.
+
+---
+
+47 — PyBozoCrack
+
+Herramienta asociada con recuperación/cracking de hashes o contraseñas mediante técnicas automatizadas.
+
+Sirve para: pruebas de contraseñas.
+
+Categoría: password auditing.
+
+Cuidado: 🟠.
+
+---
+
+48 — slowloris
+
+Herramienta clásica de Slow HTTP DoS.
+
+Sirve para: mantener numerosas conexiones HTTP abiertas consumiendo recursos del servidor.
+
+Categoría: DoS.
+
+Cuidado: 🔴.
+
+---
+
+49 — w3m
+
+Navegador web basado en terminal.
+
+Sirve para: navegar por sitios web desde una consola.
+
+Categoría: utilidad.
+
+Cuidado: 🟢.
+
+No es una herramienta de ataque por sí misma.
+
+---
+
+50 — JEMBOD
+
+Herramienta/script de una colección antigua de seguridad.
+
+Sirve para: automatizar determinadas tareas de reconocimiento o seguridad.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+51 — yahoo brute
+
+Herramienta asociada con ataques de fuerza bruta contra Yahoo.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+52 — mail brute
+
+Herramienta genérica para ataques automatizados contra servicios de correo.
+
+Sirve para: realizar pruebas de autenticación mediante múltiples credenciales.
+
+Categoría: credential attack.
+
+Cuidado: 🔴.
+
+---
+
+53 — HotmailBrute
+
+Herramienta antigua asociada con fuerza bruta contra cuentas Hotmail/Outlook.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+54 — Nikto
+
+Escáner de servidores web.
+
+Sirve para: detectar configuraciones peligrosas, archivos potencialmente expuestos, versiones antiguas y otros problemas conocidos.
+
+Categoría: web scanner.
+
+Cuidado: 🟡/🟠.
+
+---
+
+55 — blackHydra
+
+Interfaz/colección relacionada con Hydra.
+
+Sirve para: automatizar pruebas de credenciales contra distintos servicios compatibles.
+
+Categoría: password auditing.
+
+Cuidado: 🔴 cuando se utiliza contra cuentas ajenas.
+
+---
+
+56 — Auxscan 2.0
+
+Herramienta de escaneo/reconocimiento.
+
+Sirve para: realizar comprobaciones automatizadas sobre objetivos de red.
+
+Categoría: scanning.
+
+Cuidado: 🟡/🟠.
+
+---
+
+57 — Xshell
+
+El nombre puede corresponder a distintos proyectos/scripts dependiendo de la versión de DarkFly.
+
+Sirve para: funciones relacionadas con shell, terminal o conexión remota.
+
+Categoría: utilidad / administración.
+
+Cuidado: 🟡.
+
+---
+
+58 — cupp
+
+Common User Passwords Profiler.
+
+Herramienta para generar listas de posibles contraseñas basadas en información conocida sobre una persona.
+
+Sirve para: auditorías de contraseñas y generación de diccionarios.
+
+Categoría: password auditing.
+
+Cuidado: 🟠.
+
+¿Qué es un wordlist?
+
+Wordlist
+
+Es una lista de palabras o posibles contraseñas.
+
+Analogía:
+
+Es como tener un diccionario enorme y comprobar qué palabra funciona como llave.
+
+---
+
+59 — blackbox
+
+Nombre utilizado por diferentes proyectos de seguridad.
+
+Sirve para: recopilar o automatizar herramientas de reconocimiento/pentesting según la versión.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+60 — ko-dork
+
+Herramienta de Google Dorking/reconocimiento.
+
+Sirve para: automatizar búsquedas mediante operadores avanzados.
+
+Categoría: OSINT.
+
+Cuidado: 🟡.
+
+---
+
+61 — hostchecker
+
+Herramienta para comprobar hosts.
+
+Sirve para: verificar disponibilidad o determinadas características de un host.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟢/🟡.
+
+---
+
+62 — fbbrute
+
+Herramienta asociada con ataques de fuerza bruta contra Facebook.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: credential attack.
+
+Cuidado: 🔴.
+
+---
+
+63 — WAScan
+
+Escáner de aplicaciones web.
+
+Sirve para: realizar reconocimiento y comprobar determinados problemas de seguridad.
+
+Categoría: web scanner.
+
+Cuidado: 🟠.
+
+---
+
+64 — game oray
+
+Herramienta/script de colección antigua.
+
+Sirve para: funciones específicas del proyecto incluido en DarkFly.
+
+Categoría: utilidad.
+
+Cuidado: 🟡.
+
+---
+
+65 — spam HooqTv
+
+Herramienta relacionada con spam automatizado.
+
+Sirve para: enviar mensajes o solicitudes repetitivas.
+
+Categoría: spam.
+
+Cuidado: 🔴.
+
+---
+
+66 — SpazSMS
+
+Herramienta orientada al envío automatizado de SMS.
+
+Sirve para: automatizar mensajes SMS.
+
+Categoría: SMS automation/spam.
+
+Cuidado: 🔴.
+
+---
+
+67 — WFDroid termux
+
+Herramienta relacionada con auditoría Wi-Fi/Android.
+
+Sirve para: realizar determinadas pruebas sobre redes inalámbricas.
+
+Categoría: Wi-Fi security.
+
+Cuidado: 🟠.
+
+---
+
+68 — ngrok
+
+Herramienta legítima para crear túneles desde Internet hacia servicios locales.
+
+Sirve para: exponer temporalmente un servidor local mediante una dirección accesible externamente.
+
+Categoría: networking / tunneling.
+
+Cuidado: 🟡.
+
+Analogía
+
+Tienes un servidor dentro de tu casa.
+
+Normalmente Internet no puede entrar.
+
+ngrok crea un túnel entre Internet y ese servidor.
+
+Esto es muy útil para desarrollo, pero también puede ser abusado por malware o phishing.
+
+---
+
+69 — Wordpres Bruteforce
+
+Herramienta orientada a ataques automatizados contra autenticación de WordPress.
+
+Sirve para: pruebas de contraseñas.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+70 — Spyder
+
+Nombre ambiguo dentro de colecciones antiguas.
+
+Sirve para: según la versión, tareas de scraping, reconocimiento o automatización.
+
+Categoría: herramienta auxiliar.
+
+Cuidado: 🟡.
+
+---
+
+71 — lokomedia
+
+Script de una colección antigua de herramientas de seguridad.
+
+Sirve para: funciones específicas del proyecto.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+72 — vim editor
+
+Vim
+
+Editor de texto ejecutado desde terminal.
+
+Sirve para: editar código, configuraciones y archivos.
+
+Categoría: productividad.
+
+Cuidado: 🟢.
+
+---
+
+73 — fsociety
+
+Framework/colección inspirado en herramientas de seguridad ofensiva.
+
+Sirve para: instalar o utilizar diferentes herramientas de reconocimiento, explotación y pentesting.
+
+Categoría: pentesting DARKFLY
+
+Manual de referencia y clasificación
+
+Volumen 1 — Herramientas, propósito y nivel de riesgo
+
+«Nota de lectura: DarkFly es un menú que agrupa herramientas de terceros. Algunas son legítimas para laboratorio, auditoría y aprendizaje; otras están diseñadas para abuso, spam, robo de credenciales, malware o denegación de servicio. Aquí se describe qué es cada herramienta y para qué sirve, sin convertir el manual en una receta de ataque.»
+
+---
+
+00 — Cómo leer este manual
+
+Cada herramienta se presenta así:
+
+NOMBRE
+
+Qué significa o qué hace.
+
+Sirve para: finalidad principal.
+
+Categoría: reconocimiento / auditoría web / credenciales / redes / malware / utilidad / entorno, etc.
+
+Cuidado: nivel y motivo cuando corresponda.
+
+Escala de cuidado
+
+🟢 Bajo: utilidad, aprendizaje o administración normal.
+
+🟡 Medio: puede utilizarse para auditoría, pero también contra sistemas ajenos.
+
+🟠 Alto: herramienta de explotación, fuerza bruta, interceptación o acceso no autorizado.
+
+🔴 Crítico: malware, robo de credenciales, phishing, DDoS, botnets o herramientas cuyo uso contra terceros puede causar daño directo.
+
+---
+
+01 — FUNDAMENTOS
+
+¿Qué es DarkFly?
+
+DarkFly no es una sola herramienta de hacking.
+
+Es un menú/instalador que reúne muchas herramientas diferentes, principalmente scripts y proyectos relacionados con seguridad informática, reconocimiento, auditoría web, redes, automatización y también herramientas ofensivas.
+
+Por eso dos opciones consecutivas pueden no tener absolutamente nada que ver.
+
+Por ejemplo:
+
+Nmap
+
+Es un escáner de redes.
+
+Hydra
+
+Es una herramienta de pruebas de autenticación mediante múltiples intentos.
+
+Termux:API
+
+Es una interfaz para utilizar determinadas funciones de Android desde Termux.
+
+Mirai
+
+Es código relacionado con una botnet.
+
+El hecho de que todas aparezcan dentro de DarkFly no significa que tengan el mismo propósito ni el mismo nivel de riesgo.
+
+---
+
+02 — WEB / RECONOCIMIENTO / AUDITORÍA
+
+Esta sección reúne herramientas cuyo objetivo principal es obtener información sobre sitios, dominios, tecnologías, rutas, subdominios o configuraciones.
+
+---
+
+01 — SQLmap
+
+Herramienta para detectar y explotar determinadas vulnerabilidades de inyección SQL.
+
+Sirve para: comprobar si una aplicación web maneja de forma insegura las consultas a bases de datos.
+
+Categoría: auditoría web / SQL injection.
+
+Cuidado: 🟠 Alto.
+
+En un laboratorio puede servir para aprender seguridad de bases de datos. Contra una web ajena puede convertirse en acceso no autorizado.
+
+---
+
+02 — RED_HAWK
+
+Framework de reconocimiento y análisis web.
+
+Sirve para: recopilar información sobre un objetivo web y realizar distintas comprobaciones automatizadas.
+
+Categoría: reconocimiento web.
+
+Cuidado: 🟡 Medio.
+
+---
+
+03 — D-TECT
+
+Framework de reconocimiento web.
+
+Sirve para: realizar diferentes comprobaciones sobre sitios web, servidores y posibles configuraciones vulnerables.
+
+Categoría: web reconnaissance / pentesting.
+
+Cuidado: 🟡 Medio.
+
+---
+
+04 — LITESPAM
+
+Herramienta relacionada con automatización de spam.
+
+Sirve para: enviar contenido repetitivo de forma automatizada.
+
+Categoría: spam.
+
+Cuidado: 🔴 Crítico.
+
+El problema no es solamente técnico: puede utilizarse para inundar servicios o molestar a terceros.
+
+---
+
+05 — Hakku
+
+Framework que reúne distintas herramientas de seguridad informática.
+
+Sirve para: reconocimiento, pruebas y utilización de herramientas de pentesting.
+
+Categoría: framework de seguridad.
+
+Cuidado: 🟡/🟠.
+
+---
+
+06 — viSQL
+
+Herramienta relacionada con pruebas de SQL injection.
+
+Sirve para: analizar determinados parámetros web en busca de vulnerabilidades SQL.
+
+Categoría: auditoría web.
+
+Cuidado: 🟠 Alto.
+
+---
+
+07 — atscan
+
+Herramienta de reconocimiento y automatización de búsquedas relacionadas con sitios web.
+
+Sirve para: recopilar información y localizar determinados patrones o recursos web.
+
+Categoría: reconocimiento / OSINT técnico.
+
+Cuidado: 🟡 Medio.
+
+---
+
+08 — hunner
+
+Herramienta asociada con pruebas y explotación de determinados problemas de aplicaciones web.
+
+Sirve para: automatizar comprobaciones de seguridad web.
+
+Categoría: pentesting web.
+
+Cuidado: 🟠 Alto.
+
+---
+
+09 — weeman
+
+Herramienta antigua asociada con ataques de tipo phishing y captura de información mediante páginas falsas.
+
+Sirve para: crear escenarios de ingeniería social.
+
+Categoría: phishing.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+10 — HashBuster
+
+Herramienta para trabajar con hashes.
+
+Sirve para: intentar identificar el texto original correspondiente a determinados hashes mediante bases de datos y técnicas de búsqueda.
+
+Categoría: análisis de hashes.
+
+Cuidado: 🟠 Alto.
+
+---
+
+11 — websploit
+
+Framework de explotación y auditoría.
+
+Sirve para: realizar diferentes pruebas contra aplicaciones y redes.
+
+Categoría: pentesting.
+
+Cuidado: 🟠 Alto.
+
+---
+
+12 — HatClound
+
+Herramienta/script incluido en colecciones antiguas de seguridad.
+
+Sirve para: automatizar determinadas tareas de reconocimiento y seguridad.
+
+Categoría: utilidad de seguridad.
+
+Cuidado: 🟡/🟠.
+
+---
+
+13 — brutal
+
+Herramienta relacionada con pruebas automatizadas de autenticación.
+
+Sirve para: realizar intentos automatizados contra determinados servicios.
+
+Categoría: brute force / auditoría.
+
+Cuidado: 🔴 Crítico cuando se utiliza contra cuentas ajenas.
+
+---
+
+14 — Metasploit
+
+Uno de los frameworks de pentesting más conocidos.
+
+Sirve para: desarrollar, probar y ejecutar exploits en entornos autorizados.
+
+Categoría: explotación / pentesting.
+
+Cuidado: 🟠 Alto.
+
+Metasploit también tiene un uso legítimo enorme: laboratorios, CTF, análisis de vulnerabilidades y pruebas de seguridad.
+
+---
+
+03 — DENEGACIÓN DE SERVICIO / ABUSO DE RECURSOS
+
+Aquí empieza una de las partes que más cuidado requiere.
+
+¿Qué es un ataque DoS?
+
+DoS
+
+Significa Denial of Service, o "denegación de servicio".
+
+La idea general es provocar que un servicio deje de responder correctamente.
+
+¿Qué es DDoS?
+
+DDoS
+
+Significa Distributed Denial of Service.
+
+La diferencia principal es que el tráfico malicioso procede de múltiples fuentes.
+
+Una analogía:
+
+DoS: una persona bloqueando una puerta.
+
+DDoS: miles de personas intentando entrar por la misma puerta al mismo tiempo.
+
+---
+
+15 — xerxesDDoS
+
+Script asociado con ataques de denegación de servicio.
+
+Sirve para: generar grandes cantidades de solicitudes/conexiones contra un objetivo.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+16 — hammerDDoS
+
+Herramienta/script orientado a generación automatizada de tráfico.
+
+Sirve para: realizar pruebas de estrés o ataques de denegación de servicio.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+17 — hulkDDoS
+
+Herramienta conocida por generar solicitudes HTTP repetitivas.
+
+Sirve para: pruebas de carga y, si se utiliza contra terceros, provocar indisponibilidad.
+
+Categoría: HTTP DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+18 — iLuckyDDoS
+
+Script de la categoría de herramientas DoS.
+
+Sirve para: generar tráfico automatizado contra un objetivo.
+
+Categoría: DoS.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+19 — pentmenuDDoS
+
+Conjunto de funciones para pruebas de red que puede incluir mecanismos de generación de tráfico.
+
+Sirve para: pruebas de red y estrés en entornos controlados.
+
+Categoría: network testing.
+
+Cuidado: 🔴 cuando se utiliza para saturar sistemas ajenos.
+
+---
+
+20 — torshamer
+
+Herramienta asociada con generación de tráfico mediante Tor.
+
+Sirve para: realizar determinadas pruebas de estrés/tráfico.
+
+Categoría: DoS / Tor.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+21 — GoldenEye
+
+Herramienta de pruebas de carga HTTP.
+
+Sirve para: generar solicitudes HTTP repetidas para comprobar cómo responde un servidor bajo carga.
+
+Categoría: HTTP stress testing.
+
+Cuidado: 🔴 si se emplea contra infraestructura sin autorización.
+
+---
+
+04 — SISTEMAS OPERATIVOS Y ENTORNOS
+
+---
+
+22 — katoolin
+
+Herramienta relacionada con la instalación de herramientas de Kali Linux en sistemas basados en Debian/Ubuntu.
+
+Sirve para: facilitar la instalación de herramientas de seguridad.
+
+Categoría: administración / pentesting.
+
+Cuidado: 🟢/🟡.
+
+Es especialmente importante comprobar compatibilidad, porque proyectos antiguos de este tipo pueden estar obsoletos.
+
+---
+
+23 — WPseku
+
+Herramienta relacionada con auditoría de WordPress.
+
+Sirve para: comprobar determinados problemas de seguridad en instalaciones WordPress.
+
+Categoría: WordPress security.
+
+Cuidado: 🟠.
+
+---
+
+24 — inurlbr
+
+Herramienta de búsqueda/reconocimiento basada en patrones de URLs.
+
+Sirve para: localizar determinados recursos web mediante búsquedas automatizadas.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟡.
+
+---
+
+25 — Cl0neMast3r
+
+Herramienta relacionada con la búsqueda y clonación de repositorios/proyectos.
+
+Sirve para: automatizar búsquedas y operaciones relacionadas con GitHub u otros repositorios.
+
+Categoría: OSINT / desarrollo.
+
+Cuidado: 🟢/🟡.
+
+---
+
+26 — Pybelt
+
+Colección/script relacionado con seguridad informática.
+
+Sirve para: automatizar determinadas tareas de pentesting.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+27 — wifite
+
+Herramienta para auditoría automatizada de redes Wi-Fi.
+
+Sirve para: detectar y realizar pruebas sobre redes inalámbricas compatibles.
+
+Categoría: Wi-Fi pentesting.
+
+Cuidado: 🟠 Alto.
+
+En una red propia o laboratorio: aprendizaje y auditoría.
+
+En la red de otra persona: puede convertirse en acceso no autorizado.
+
+---
+
+28 — ReconDog
+
+Framework de reconocimiento.
+
+Sirve para: recopilar información sobre dominios, hosts y otros elementos relacionados con un objetivo.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟡.
+
+---
+
+29 — MBF facebook
+
+Herramienta antigua asociada con intentos automatizados de acceso a cuentas de Facebook.
+
+Sirve para: realizar ataques de autenticación.
+
+Categoría: credential attack.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+30 — IPgeolocation
+
+Herramienta para obtener información geográfica aproximada relacionada con una dirección IP.
+
+Sirve para: consultar país, región, proveedor y otros datos disponibles públicamente.
+
+Categoría: OSINT.
+
+Cuidado: 🟢/🟡.
+
+Importante
+
+Una IP no equivale automáticamente a una dirección física exacta.
+
+Normalmente puede proporcionar una ubicación aproximada o asociada al proveedor de Internet.
+
+---
+
+31 — termux sudo
+
+Script/utilidad que intenta proporcionar una experiencia similar a "sudo" dentro de Termux.
+
+Sirve para: ejecutar determinadas operaciones con privilegios cuando el entorno lo permite.
+
+Categoría: administración.
+
+Cuidado: 🟡.
+
+En Android, tener Termux no significa automáticamente tener acceso root.
+
+---
+
+32 — instahack
+
+Nombre utilizado por scripts orientados a atacar cuentas de Instagram.
+
+Sirve para: automatizar intentos de acceso o ataques de credenciales.
+
+Categoría: credential attack.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+33 — TermuxUbuntu
+
+Permite preparar un entorno Ubuntu dentro de Termux mediante técnicas de contenedorización/proot/chroot según el proyecto.
+
+Sirve para: utilizar herramientas y comandos de Ubuntu desde Android.
+
+Categoría: Linux / entorno.
+
+Cuidado: 🟢.
+
+---
+
+34 — Nmap
+
+Una de las herramientas fundamentales de administración y seguridad de redes.
+
+Sirve para: descubrir hosts, puertos y servicios y realizar reconocimiento de red.
+
+Categoría: network reconnaissance.
+
+Cuidado: 🟡.
+
+Analogía
+
+Nmap es como tocar las puertas de un edificio para saber:
+
+- cuáles existen;
+- cuáles están abiertas;
+- qué tipo de servicio hay detrás.
+
+La herramienta no significa automáticamente "hackear".
+
+---
+
+35 — A-Rat
+
+Herramienta asociada con un Remote Access Trojan.
+
+Sirve para: proporcionar control remoto de un sistema infectado.
+
+Categoría: RAT / malware.
+
+Cuidado: 🔴 Crítico.
+
+---
+
+36 — Santet online
+
+Script/herramienta de una colección de seguridad ofensiva.
+
+Sirve para: automatizar determinadas tareas relacionadas con reconocimiento o explotación.
+
+Categoría: security tool.
+
+Cuidado: 🟠.
+
+---
+
+37 — LiteDDoS
+
+Herramienta asociada con generación de tráfico para DoS.
+
+Sirve para: pruebas de estrés o saturación.
+
+Categoría: DoS.
+
+Cuidado: 🔴.
+
+---
+
+38 — Google Dork
+
+No es realmente un programa de hacking.
+
+Google Dorking
+
+Es utilizar operadores avanzados de búsqueda para encontrar información que ya está indexada públicamente.
+
+Sirve para: OSINT y reconocimiento.
+
+Categoría: búsqueda avanzada.
+
+Cuidado: 🟡.
+
+Ejemplo conceptual
+
+Buscar determinados tipos de archivos o páginas que un administrador dejó accidentalmente indexados.
+
+El problema no es Google: el problema aparece cuando la información encontrada se utiliza para atacar.
+
+---
+
+39 — admin finder
+
+Herramienta para buscar posibles rutas de administración de sitios web.
+
+Sirve para: identificar paneles administrativos expuestos.
+
+Categoría: web reconnaissance.
+
+Cuidado: 🟠.
+
+---
+
+40 — Gmail brute
+
+Herramienta asociada con ataques de fuerza bruta contra cuentas Gmail.
+
+Sirve para: probar grandes cantidades de credenciales contra una cuenta/servicio.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+41 — CMSmap
+
+Herramienta de auditoría de sistemas CMS.
+
+Sirve para: identificar versiones, configuraciones y posibles vulnerabilidades en CMS.
+
+Categoría: web security.
+
+Cuidado: 🟠.
+
+---
+
+42 — instabot
+
+Automatización relacionada con Instagram.
+
+Sirve para: automatizar determinadas acciones de una cuenta.
+
+Categoría: bot / automation.
+
+Cuidado: 🟡/🟠.
+
+---
+
+43 — TheFatRat
+
+Framework conocido por generar payloads y facilitar determinadas operaciones relacionadas con malware/RAT.
+
+Sirve para: crear cargas maliciosas y realizar pruebas de seguridad en laboratorios.
+
+Categoría: malware framework / payload generation.
+
+Cuidado: 🔴.
+
+¿Qué es un payload?
+
+Payload
+
+Es la parte de un exploit o ataque que realiza la acción que el atacante quiere conseguir después de aprovechar una vulnerabilidad.
+
+Analogía:
+
+Exploit = abre la puerta.
+
+Payload = lo que haces después de entrar.
+
+---
+
+44 — webdav
+
+Relacionado con WebDAV, un protocolo que permite administrar archivos remotamente mediante HTTP.
+
+Sirve para: trabajar con archivos en servidores compatibles con WebDAV.
+
+Categoría: administración web / protocolo.
+
+Cuidado: 🟡.
+
+---
+
+45 — NETattack
+
+Colección/script orientado a pruebas de red.
+
+Sirve para: automatizar diferentes operaciones relacionadas con redes.
+
+Categoría: network security.
+
+Cuidado: 🟠.
+
+---
+
+46 — NETattack2
+
+Otra variante de NETattack.
+
+Sirve para: automatizar pruebas relacionadas con redes.
+
+Categoría: network security.
+
+Cuidado: 🟠.
+
+---
+
+47 — PyBozoCrack
+
+Herramienta asociada con recuperación/cracking de hashes o contraseñas mediante técnicas automatizadas.
+
+Sirve para: pruebas de contraseñas.
+
+Categoría: password auditing.
+
+Cuidado: 🟠.
+
+---
+
+48 — slowloris
+
+Herramienta clásica de Slow HTTP DoS.
+
+Sirve para: mantener numerosas conexiones HTTP abiertas consumiendo recursos del servidor.
+
+Categoría: DoS.
+
+Cuidado: 🔴.
+
+---
+
+49 — w3m
+
+Navegador web basado en terminal.
+
+Sirve para: navegar por sitios web desde una consola.
+
+Categoría: utilidad.
+
+Cuidado: 🟢.
+
+No es una herramienta de ataque por sí misma.
+
+---
+
+50 — JEMBOD
+
+Herramienta/script de una colección antigua de seguridad.
+
+Sirve para: automatizar determinadas tareas de reconocimiento o seguridad.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+51 — yahoo brute
+
+Herramienta asociada con ataques de fuerza bruta contra Yahoo.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+52 — mail brute
+
+Herramienta genérica para ataques automatizados contra servicios de correo.
+
+Sirve para: realizar pruebas de autenticación mediante múltiples credenciales.
+
+Categoría: credential attack.
+
+Cuidado: 🔴.
+
+---
+
+53 — HotmailBrute
+
+Herramienta antigua asociada con fuerza bruta contra cuentas Hotmail/Outlook.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+54 — Nikto
+
+Escáner de servidores web.
+
+Sirve para: detectar configuraciones peligrosas, archivos potencialmente expuestos, versiones antiguas y otros problemas conocidos.
+
+Categoría: web scanner.
+
+Cuidado: 🟡/🟠.
+
+---
+
+55 — blackHydra
+
+Interfaz/colección relacionada con Hydra.
+
+Sirve para: automatizar pruebas de credenciales contra distintos servicios compatibles.
+
+Categoría: password auditing.
+
+Cuidado: 🔴 cuando se utiliza contra cuentas ajenas.
+
+---
+
+56 — Auxscan 2.0
+
+Herramienta de escaneo/reconocimiento.
+
+Sirve para: realizar comprobaciones automatizadas sobre objetivos de red.
+
+Categoría: scanning.
+
+Cuidado: 🟡/🟠.
+
+---
+
+57 — Xshell
+
+El nombre puede corresponder a distintos proyectos/scripts dependiendo de la versión de DarkFly.
+
+Sirve para: funciones relacionadas con shell, terminal o conexión remota.
+
+Categoría: utilidad / administración.
+
+Cuidado: 🟡.
+
+---
+
+58 — cupp
+
+Common User Passwords Profiler.
+
+Herramienta para generar listas de posibles contraseñas basadas en información conocida sobre una persona.
+
+Sirve para: auditorías de contraseñas y generación de diccionarios.
+
+Categoría: password auditing.
+
+Cuidado: 🟠.
+
+¿Qué es un wordlist?
+
+Wordlist
+
+Es una lista de palabras o posibles contraseñas.
+
+Analogía:
+
+Es como tener un diccionario enorme y comprobar qué palabra funciona como llave.
+
+---
+
+59 — blackbox
+
+Nombre utilizado por diferentes proyectos de seguridad.
+
+Sirve para: recopilar o automatizar herramientas de reconocimiento/pentesting según la versión.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+60 — ko-dork
+
+Herramienta de Google Dorking/reconocimiento.
+
+Sirve para: automatizar búsquedas mediante operadores avanzados.
+
+Categoría: OSINT.
+
+Cuidado: 🟡.
+
+---
+
+61 — hostchecker
+
+Herramienta para comprobar hosts.
+
+Sirve para: verificar disponibilidad o determinadas características de un host.
+
+Categoría: reconnaissance.
+
+Cuidado: 🟢/🟡.
+
+---
+
+62 — fbbrute
+
+Herramienta asociada con ataques de fuerza bruta contra Facebook.
+
+Sirve para: probar credenciales automáticamente.
+
+Categoría: credential attack.
+
+Cuidado: 🔴.
+
+---
+
+63 — WAScan
+
+Escáner de aplicaciones web.
+
+Sirve para: realizar reconocimiento y comprobar determinados problemas de seguridad.
+
+Categoría: web scanner.
+
+Cuidado: 🟠.
+
+---
+
+64 — game oray
+
+Herramienta/script de colección antigua.
+
+Sirve para: funciones específicas del proyecto incluido en DarkFly.
+
+Categoría: utilidad.
+
+Cuidado: 🟡.
+
+---
+
+65 — spam HooqTv
+
+Herramienta relacionada con spam automatizado.
+
+Sirve para: enviar mensajes o solicitudes repetitivas.
+
+Categoría: spam.
+
+Cuidado: 🔴.
+
+---
+
+66 — SpazSMS
+
+Herramienta orientada al envío automatizado de SMS.
+
+Sirve para: automatizar mensajes SMS.
+
+Categoría: SMS automation/spam.
+
+Cuidado: 🔴.
+
+---
+
+67 — WFDroid termux
+
+Herramienta relacionada con auditoría Wi-Fi/Android.
+
+Sirve para: realizar determinadas pruebas sobre redes inalámbricas.
+
+Categoría: Wi-Fi security.
+
+Cuidado: 🟠.
+
+---
+
+68 — ngrok
+
+Herramienta legítima para crear túneles desde Internet hacia servicios locales.
+
+Sirve para: exponer temporalmente un servidor local mediante una dirección accesible externamente.
+
+Categoría: networking / tunneling.
+
+Cuidado: 🟡.
+
+Analogía
+
+Tienes un servidor dentro de tu casa.
+
+Normalmente Internet no puede entrar.
+
+ngrok crea un túnel entre Internet y ese servidor.
+
+Esto es muy útil para desarrollo, pero también puede ser abusado por malware o phishing.
+
+---
+
+69 — Wordpres Bruteforce
+
+Herramienta orientada a ataques automatizados contra autenticación de WordPress.
+
+Sirve para: pruebas de contraseñas.
+
+Categoría: brute force.
+
+Cuidado: 🔴.
+
+---
+
+70 — Spyder
+
+Nombre ambiguo dentro de colecciones antiguas.
+
+Sirve para: según la versión, tareas de scraping, reconocimiento o automatización.
+
+Categoría: herramienta auxiliar.
+
+Cuidado: 🟡.
+
+---
+
+71 — lokomedia
+
+Script de una colección antigua de herramientas de seguridad.
+
+Sirve para: funciones específicas del proyecto.
+
+Categoría: security toolkit.
+
+Cuidado: 🟡/🟠.
+
+---
+
+72 — vim editor
+
+Vim
+
+Editor de texto ejecutado desde terminal.
+
+Sirve para: editar código, configuraciones y archivos.
+
+Categoría: productividad.
+
+Cuidado: 🟢.
+
+---
+
+73 — fsociety
+
+Framework/colección inspirado en herramientas de seguridad ofensiva.
+
+Sirve para: instalar o utilizar diferentes herramientas de reconocimiento, explotación y pentesting.
+
+Categoría: pentesting 
